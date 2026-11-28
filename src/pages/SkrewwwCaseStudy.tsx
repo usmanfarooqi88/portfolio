@@ -64,9 +64,9 @@ const SHAPE_RADIUS: Record<ShapeMode, string> = {
 
 /* ── Surface styles ──────────────────────────────────── */
 const SURFACE_BG: Record<SurfaceMode, string> = {
-  Flat:     '#171717',
-  Gradient: 'linear-gradient(135deg, #2d2d2d 0%, #171717 100%)',
-  Glass:    'rgba(23,23,23,0.65)',
+  Flat:     '#6C4CF2',
+  Gradient: 'linear-gradient(135deg, #8B6FF5 0%, #6C4CF2 100%)',
+  Glass:    'rgba(108,76,242,0.75)',
 }
 const SURFACE_EXTRA: Record<SurfaceMode, React.CSSProperties> = {
   Flat:     {},
@@ -271,7 +271,23 @@ export function SkrewwwCaseStudy() {
               with AI-assisted engineering, and it is public: free Figma components on Community,
               the full set on Gumroad, React code under MIT.
             </p>
+          </div>
 
+          <div className="sk-hero__banner">
+            <img
+              src={illI1}
+              srcSet={`${illI1} 2880w`}
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              alt="One design system driving three outputs: Figma, React and AI"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              width="2880"
+              height="1520"
+            />
+          </div>
+
+          <div className="sk-hero__below">
             <div className="sk-stats" aria-label="Project scope">
               <StatTile value="58" label="React components (27 stable, 31 beta)" />
               <StatTile value="23 free / 52 Pro" label="Figma components" />
@@ -291,17 +307,6 @@ export function SkrewwwCaseStudy() {
                 GitHub: skrewwwDS ↗
               </a>
             </div>
-          </div>
-
-          <div className="sk-hero__image">
-            <img
-              src={illI1}
-              alt="One design system driving three outputs: Figma, React and AI"
-              loading="eager"
-              decoding="async"
-              width="800"
-              height="560"
-            />
           </div>
         </div>
       </section>
@@ -543,7 +548,15 @@ export function SkrewwwCaseStudy() {
             <div className="sk-roadmap__group sk-roadmap__group--shipped">
               <p className="sk-roadmap__label">Shipped</p>
               <ul className="sk-roadmap__list">
-                {['React library', 'Figma kits', 'Banking pilot', 'Agent Kit beta', 'Guard'].map((item) => (
+                {['React library', 'Figma kits', 'Agent Kit beta', 'Guard'].map((item) => (
+                  <li key={item} className="sk-roadmap__item">{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="sk-roadmap__group sk-roadmap__group--pilot">
+              <p className="sk-roadmap__label">In pilot</p>
+              <ul className="sk-roadmap__list">
+                {['Banking industry system'].map((item) => (
                   <li key={item} className="sk-roadmap__item">{item}</li>
                 ))}
               </ul>
@@ -558,7 +571,7 @@ export function SkrewwwCaseStudy() {
             </div>
             <div className="sk-roadmap__group sk-roadmap__group--concept">
               <p className="sk-roadmap__label">Concept</p>
-              <figure className="sk-section__illustration sk-section__illustration--inline">
+              <figure className="sk-section__illustration">
                 <img
                   src={illI9}
                   alt="Agentic UI Builder concept: planner, picker and Guard agents working in sequence"

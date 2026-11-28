@@ -1293,15 +1293,32 @@ body {
 }
 
 .sk-hero__inner {
-  max-width: 1320px;
+  max-width: 1280px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 clamp(48px, 6vw, 96px);
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 .sk-hero__text {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+
+.sk-hero__banner {
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: clamp(32px, 3.5vw, 48px);
+}
+
+.sk-hero__banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sk-hero__below {
   display: flex;
   flex-direction: column;
 }
@@ -1323,17 +1340,7 @@ body {
   margin-bottom: var(--stack-content);
 }
 
-.sk-hero__image {
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.sk-hero__image img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-}
+/* .sk-hero__image kept for reference — replaced by .sk-hero__banner */
 
 /* ── Stat tiles ───────────────────────────────────────── */
 .sk-stats {
@@ -1633,10 +1640,13 @@ body {
 
 .sk-parity-fig img {
   width: 100%;
-  height: auto;
+  height: 460px;
+  object-fit: contain;
+  object-position: top center;
   border-radius: 8px;
   border: 1px solid rgba(23,23,23,0.1);
   display: block;
+  background: rgba(23,23,23,0.03);
 }
 
 .sk-parity-fig figcaption {
@@ -1739,7 +1749,7 @@ body {
 /* ── Roadmap ──────────────────────────────────────────── */
 .sk-roadmap {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 24px;
   margin-top: var(--stack-content);
 }
@@ -1757,6 +1767,11 @@ body {
 .sk-roadmap__group--planned {
   background: rgba(37,99,235,0.07);
   border: 1.5px solid rgba(37,99,235,0.18);
+}
+
+.sk-roadmap__group--pilot {
+  background: rgba(108,76,242,0.07);
+  border: 1.5px solid rgba(108,76,242,0.2);
 }
 
 .sk-roadmap__group--concept {
@@ -1857,15 +1872,6 @@ body {
     padding: calc(var(--nav-h) + 48px) 24px 48px;
   }
 
-  .sk-hero__inner {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .sk-hero__image {
-    order: -1;
-  }
-
   .sk-section,
   .sk-footer-nav {
     padding: 48px 24px;
@@ -1877,6 +1883,10 @@ body {
 
   .sk-parity-grid {
     grid-template-columns: 1fr;
+  }
+
+  .sk-parity-fig img {
+    height: 300px;
   }
 
   .sk-switcher__preview {
