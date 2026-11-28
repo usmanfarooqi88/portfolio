@@ -1325,6 +1325,7 @@ body {
 
 .sk-hero__banner {
   border-radius: 12px;
+  border: 1px solid var(--soft-border);
   overflow: hidden;
   margin-bottom: clamp(32px, 3.5vw, 48px);
 }
@@ -1494,7 +1495,8 @@ body {
 .sk-section__illustration {
   margin: 0 0 2rem;
   padding: 0;
-  border-radius: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--soft-border);
   overflow: hidden;
   background: transparent; /* SVGs carry their own rounded bg; transparent avoids corner halo */
 }
@@ -1663,8 +1665,9 @@ body {
 }
 
 /*
- * Mobile (<768px): hide illustration where HTML duplicates it;
- * show the HTML text content instead.
+ * Mobile (<768px):
+ * - I3/I4: hide desktop illustration; show HTML text content instead.
+ * - Mobile images: constrain to 343px and centre.
  */
 @media (max-width: 767px) {
   /* Hide I3 illustration; show .sk-audience-grid */
@@ -1673,7 +1676,21 @@ body {
   .sk-section--layers .sk-section__illustration {
     display: none;
   }
-  /* Note: I8 roadmap illustration removed; no mobile hide needed for roadmap */
+
+  /* Mobile illustration containers */
+  .sk-section__illustration picture,
+  .sk-hero__banner picture {
+    display: block;
+  }
+
+  .sk-section__illustration picture img,
+  .sk-hero__banner picture img {
+    display: block;
+    width: 100%;
+    max-width: 343px;
+    height: auto;
+    margin: 0 auto;
+  }
 }
 
 /* ── Reasons (Why I built it) ─────────────────────────── */

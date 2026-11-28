@@ -29,6 +29,15 @@ import illI6 from '../assets/case-studies/skrewww/illustrations/i6-shape-surface
 import illI7 from '../assets/case-studies/skrewww/illustrations/i7-ai-layer.svg'
 import illI8b from '../assets/case-studies/skrewww/illustrations/i8b-banking.svg'
 import illI9 from '../assets/case-studies/skrewww/illustrations/i9-agentic.svg'
+/* Mobile illustrations (343px wide, <768px) */
+import illM1 from '../assets/case-studies/skrewww/illustrations/m1-hero.svg'
+import illM2 from '../assets/case-studies/skrewww/illustrations/m2-problem.svg'
+import illM5 from '../assets/case-studies/skrewww/illustrations/m5-parity.svg'
+import illM5b from '../assets/case-studies/skrewww/illustrations/m5b-button.svg'
+import illM6 from '../assets/case-studies/skrewww/illustrations/m6-shape-surface.svg'
+import illM7 from '../assets/case-studies/skrewww/illustrations/m7-ai-layer.svg'
+import illM8b from '../assets/case-studies/skrewww/illustrations/m8b-banking.svg'
+import illM9 from '../assets/case-studies/skrewww/illustrations/m9-agentic.svg'
 
 /* ── Types ───────────────────────────────────────────── */
 
@@ -316,14 +325,16 @@ function Chip({ label, tone }: { label: string; tone: 'complete' | 'validated' |
 
 /* ── Main page ────────────────────────────────────────── */
 export function SkrewwwCaseStudy() {
-  /* Lightbox state */
+  /* Lightbox state — disabled (feature flag: LIGHTBOX_ENABLED = false) */
   const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null)
   const prevFocusRef = useRef<HTMLElement | null>(null)
+  const LIGHTBOX_ENABLED = false
 
   const openLightbox = useCallback((item: LightboxItem) => {
+    if (!LIGHTBOX_ENABLED) return
     prevFocusRef.current = document.activeElement as HTMLElement
     setLightboxItem(item)
-  }, [])
+  }, [LIGHTBOX_ENABLED])
 
   const closeLightbox = useCallback(() => {
     setLightboxItem(null)
@@ -370,17 +381,20 @@ export function SkrewwwCaseStudy() {
           </div>
 
           <div className="sk-hero__banner">
-            <img
-              src={illI1}
-              srcSet={`${illI1} 2880w`}
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              alt="One design system driving three outputs: Figma, React and AI"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              width="2880"
-              height="1520"
-            />
+            <picture>
+              <source media="(max-width: 767px)" srcSet={illM1} />
+              <img
+                src={illI1}
+                srcSet={`${illI1} 2880w`}
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                alt="One design system driving three outputs: Figma, React and AI"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                width="2880"
+                height="1520"
+              />
+            </picture>
           </div>
 
           <div className="sk-hero__below">
@@ -417,14 +431,17 @@ export function SkrewwwCaseStudy() {
           </p>
           {/* I2: abstract timeline illustration — does NOT duplicate the list content below */}
           <figure className="sk-section__illustration">
-            <img
-              src={illI2}
-              alt="Two timelines: one drifting apart, one kept in step by a shared system"
-              loading="lazy"
-              decoding="async"
-              width="1440"
-              height="640"
-            />
+            <picture>
+              <source media="(max-width: 767px)" srcSet={illM2} />
+              <img
+                src={illI2}
+                alt="Two timelines: one drifting apart, one kept in step by a shared system"
+                loading="lazy"
+                decoding="async"
+                width="1440"
+                height="640"
+              />
+            </picture>
           </figure>
           {/* sk-reasons has full prose NOT present in I2 illustration — always visible */}
           <ol className="sk-reasons">
@@ -572,14 +589,17 @@ export function SkrewwwCaseStudy() {
               })}
               aria-haspopup="dialog"
             >
-              <img
-                src={illI5}
-                alt="Figma and React side by side, connected by a shared token chain"
-                loading="lazy"
-                decoding="async"
-                width="1440"
-                height="720"
-              />
+              <picture>
+                <source media="(max-width: 767px)" srcSet={illM5} />
+                <img
+                  src={illI5}
+                  alt="Figma and React side by side, connected by a shared token chain"
+                  loading="lazy"
+                  decoding="async"
+                  width="1440"
+                  height="720"
+                />
+              </picture>
               <span className="sk-lightbox-hint" aria-hidden="true">Tap to enlarge</span>
             </button>
           </figure>
@@ -592,14 +612,17 @@ export function SkrewwwCaseStudy() {
               })}
               aria-haspopup="dialog"
             >
-              <img
-                src={illI5b}
-                alt="Button in Figma and in React: three variants, three sizes and five states, with the same names on both sides."
-                loading="lazy"
-                decoding="async"
-                width="1440"
-                height="732"
-              />
+              <picture>
+                <source media="(max-width: 767px)" srcSet={illM5b} />
+                <img
+                  src={illI5b}
+                  alt="Button in Figma and in React: three variants, three sizes and five states, with the same names on both sides."
+                  loading="lazy"
+                  decoding="async"
+                  width="1440"
+                  height="732"
+                />
+              </picture>
               <span className="sk-lightbox-hint" aria-hidden="true">Tap to enlarge</span>
             </button>
             <figcaption className="sk-illustration-caption">
@@ -635,14 +658,17 @@ export function SkrewwwCaseStudy() {
               })}
               aria-haspopup="dialog"
             >
-              <img
-                src={illI6}
-                alt="Shape and Surface mode matrix showing all 15 combinations across five shapes and three surfaces"
-                loading="lazy"
-                decoding="async"
-                width="1440"
-                height="716"
-              />
+              <picture>
+                <source media="(max-width: 767px)" srcSet={illM6} />
+                <img
+                  src={illI6}
+                  alt="Shape and Surface mode matrix showing all 15 combinations across five shapes and three surfaces"
+                  loading="lazy"
+                  decoding="async"
+                  width="1440"
+                  height="716"
+                />
+              </picture>
               <span className="sk-lightbox-hint" aria-hidden="true">Tap to enlarge</span>
             </button>
           </figure>
@@ -674,14 +700,17 @@ export function SkrewwwCaseStudy() {
               })}
               aria-haspopup="dialog"
             >
-              <img
-                src={illI7}
-                alt="Agent Kit and Guard: component contracts feeding an AI tool, Guard checking the output"
-                loading="lazy"
-                decoding="async"
-                width="1440"
-                height="720"
-              />
+              <picture>
+                <source media="(max-width: 767px)" srcSet={illM7} />
+                <img
+                  src={illI7}
+                  alt="Agent Kit and Guard: component contracts feeding an AI tool, Guard checking the output"
+                  loading="lazy"
+                  decoding="async"
+                  width="1440"
+                  height="720"
+                />
+              </picture>
               <span className="sk-lightbox-hint" aria-hidden="true">Tap to enlarge</span>
             </button>
           </figure>
@@ -725,15 +754,18 @@ export function SkrewwwCaseStudy() {
             <div className="sk-roadmap__group sk-roadmap__group--pilot">
               <p className="sk-roadmap__label">In pilot</p>
               <p className="sk-roadmap__item" style={{ marginBottom: '16px' }}>Banking industry system</p>
-              <img
-                src={illI8b}
-                alt="Banking pilot: Banking Account Card, Balance Summary and Transaction Row, shown with sample data."
-                loading="lazy"
-                decoding="async"
-                width="1440"
-                height="560"
-                style={{ width: '100%', height: 'auto', borderRadius: '8px', display: 'block' }}
-              />
+              <picture>
+                <source media="(max-width: 767px)" srcSet={illM8b} />
+                <img
+                  src={illI8b}
+                  alt="Banking pilot: Banking Account Card, Balance Summary and Transaction Row, shown with sample data."
+                  loading="lazy"
+                  decoding="async"
+                  width="1440"
+                  height="560"
+                  style={{ width: '100%', height: 'auto', borderRadius: '8px', display: 'block' }}
+                />
+              </picture>
             </div>
             {/* sr-only on desktop (duplicated in I8 illustration) */}
             <div className="sk-roadmap__group sk-roadmap__group--planned">
@@ -757,14 +789,17 @@ export function SkrewwwCaseStudy() {
                   })}
                   aria-haspopup="dialog"
                 >
-                  <img
-                    src={illI9}
-                    alt="Agentic UI Builder concept: planner, picker and Guard agents working in sequence"
-                    loading="lazy"
-                    decoding="async"
-                    width="1440"
-                    height="620"
-                  />
+                  <picture>
+                    <source media="(max-width: 767px)" srcSet={illM9} />
+                    <img
+                      src={illI9}
+                      alt="Agentic UI Builder concept: planner, picker and Guard agents working in sequence"
+                      loading="lazy"
+                      decoding="async"
+                      width="1440"
+                      height="620"
+                    />
+                  </picture>
                   <span className="sk-lightbox-hint" aria-hidden="true">Tap to enlarge</span>
                 </button>
               </figure>
