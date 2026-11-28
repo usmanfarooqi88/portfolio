@@ -2,12 +2,10 @@
  * Skrewww design system: short-story case study page.
  * Route: /case-studies/skrewww-design-system
  *
- * Images used (all from /images/case-studies/skrewww/):
- *   hero.webp
- *   evidence/button-component-set.webp   — Figma component set
- *   evidence/button-presentation-v2.webp — React render / presentation
- *   evidence/shape-modes.webp
- *   evidence/surface-modes.webp
+ * Images used (Vite-hashed from src/assets/case-studies/skrewww/illustrations/):
+ *   i1-hero.webp         — hero banner
+ *   i5b-button.svg       — Button: Figma and React parity (node 603:1982)
+ *   (and i2–i9 illustrations)
  *
  * NOT PROVIDED items (spec said to omit):
  *   - Timeline
@@ -15,7 +13,7 @@
  *   - "What I learned"
  */
 
-import { useEffect, useReducer, useRef } from 'react'
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getRouteMeta } from '../data/routeMeta'
 import { applyPageMeta, resetPageMeta } from '../utils/seo'
@@ -26,6 +24,7 @@ import illI2 from '../assets/case-studies/skrewww/illustrations/i2-problem.svg'
 import illI3 from '../assets/case-studies/skrewww/illustrations/i3-who.svg'
 import illI4 from '../assets/case-studies/skrewww/illustrations/i4-layers.svg'
 import illI5 from '../assets/case-studies/skrewww/illustrations/i5-parity.svg'
+import illI5b from '../assets/case-studies/skrewww/illustrations/i5b-button.svg'
 import illI6 from '../assets/case-studies/skrewww/illustrations/i6-shape-surface.svg'
 import illI7 from '../assets/case-studies/skrewww/illustrations/i7-ai-layer.svg'
 import illI8 from '../assets/case-studies/skrewww/illustrations/i8-roadmap.svg'
@@ -72,6 +71,86 @@ const SURFACE_EXTRA: Record<SurfaceMode, React.CSSProperties> = {
   Flat:     {},
   Gradient: {},
   Glass:    { backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.12)' },
+}
+
+/* ── Lightbox ─────────────────────────────────────────── */
+interface LightboxItem { src: string; alt: string }
+
+function Lightbox({ item, onClose }: { item: LightboxItem; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
+
+  /* body scroll lock */
+  useEffect(() => {
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [])
+
+  /* Esc to close */
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', handler)
+    return () => window.removeEventListener('keydown', handler)
+  }, [onClose])
+
+  /* initial focus on close button */
+  useEffect(() => { closeRef.current?.focus() }, [])
+
+  /* focus trap */
+  useEffect(() => {
+    const handleTab = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return
+      const focusables = [closeRef.current, scrollRef.current].filter(Boolean) as HTMLElement[]
+      if (focusables.length < 2) return
+      const first = focusables[0]
+      const last  = focusables[focusables.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus()
+      }
+    }
+    document.addEventListener('keydown', handleTab)
+    return () => document.removeEventListener('keydown', handleTab)
+  }, [])
+
+  return (
+    <div
+      className="sk-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Enlarged illustration"
+    >
+      {/* scrollable / pannable / pinch-zoomable area */}
+      <div
+        ref={scrollRef}
+        className="sk-lightbox__scroll"
+        tabIndex={0}
+        aria-label="Pan to view full illustration"
+      >
+        <img
+          src={item.src}
+          alt={item.alt}
+          className="sk-lightbox__img"
+          draggable={false}
+        />
+      </div>
+
+      {/* close button — fixed so it stays in corner while panning */}
+      <button
+        ref={closeRef}
+        className="sk-lightbox__close"
+        onClick={onClose}
+        aria-label="Close enlarged illustration"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  )
 }
 
 /* ── Live Switcher ────────────────────────────────────── */
@@ -237,6 +316,20 @@ function Chip({ label, tone }: { label: string; tone: 'complete' | 'validated' |
 
 /* ── Main page ────────────────────────────────────────── */
 export function SkrewwwCaseStudy() {
+  /* Lightbox state */
+  const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null)
+  const prevFocusRef = useRef<HTMLElement | null>(null)
+
+  const openLightbox = useCallback((item: LightboxItem) => {
+    prevFocusRef.current = document.activeElement as HTMLElement
+    setLightboxItem(item)
+  }, [])
+
+  const closeLightbox = useCallback(() => {
+    setLightboxItem(null)
+    prevFocusRef.current?.focus()
+  }, [])
+
   useEffect(() => {
     const meta = getRouteMeta('/case-studies/skrewww-design-system')
     if (meta) applyPageMeta(meta)
@@ -246,6 +339,9 @@ export function SkrewwwCaseStudy() {
   return (
     <div className="sk-page">
       <ReadingProgress />
+
+      {/* Lightbox overlay (rendered at root so it's above everything) */}
+      {lightboxItem && <Lightbox item={lightboxItem} onClose={closeLightbox} />}
 
       {/* Back link */}
       <div className="cs2-topnav">
@@ -319,6 +415,7 @@ export function SkrewwwCaseStudy() {
           <p className="sk-section__lead">
             Four problems kept coming back, so I built one answer to all of them.
           </p>
+          {/* I2: abstract timeline illustration — does NOT duplicate the list content below */}
           <figure className="sk-section__illustration">
             <img
               src={illI2}
@@ -329,6 +426,7 @@ export function SkrewwwCaseStudy() {
               height="640"
             />
           </figure>
+          {/* sk-reasons has full prose NOT present in I2 illustration — always visible */}
           <ol className="sk-reasons">
             <li className="sk-reason">
               <span className="sk-reason__number">1</span>
@@ -363,7 +461,12 @@ export function SkrewwwCaseStudy() {
       </section>
 
       {/* ── 3. WHO IT HELPS ─────────────────────────────── */}
-      <section className="sk-section" aria-labelledby="sk-who-heading">
+      {/*
+        sk-section--who: on desktop (≥768px) the audience-grid is sr-only
+        (I3 illustration shows the 4 person types visually).
+        On mobile (<768px) the illustration is hidden and the HTML cards are shown.
+      */}
+      <section className="sk-section sk-section--who" aria-labelledby="sk-who-heading">
         <div className="sk-section__inner">
           <p className="sk-eyebrow">Audience</p>
           <h2 id="sk-who-heading" className="sk-section__heading">Who it helps</h2>
@@ -377,6 +480,12 @@ export function SkrewwwCaseStudy() {
               height="528"
             />
           </figure>
+          {/*
+            Desktop: visually hidden — sr-only via CSS (.sk-section--who .sk-audience-grid).
+            Mobile:  visible (illustration hidden above).
+            Note: descriptions ("Start from tested components…") are supplementary to the
+            illustration and are exposed to screen readers on all screen sizes.
+          */}
           <div className="sk-audience-grid">
             {[
               { role: 'Designers', copy: 'Start from tested components and variables instead of drawing a button again.' },
@@ -394,7 +503,15 @@ export function SkrewwwCaseStudy() {
       </section>
 
       {/* ── 4. THE SYSTEM IN FOUR LAYERS ────────────────── */}
-      <section className="sk-section sk-section--alt" aria-labelledby="sk-layers-heading">
+      {/*
+        sk-section--layers: on desktop the sk-layers HTML is sr-only
+        (I4 illustration shows the four layers).
+        On mobile the illustration is hidden and the HTML rows are shown.
+        NOTE: the HTML rows include status chips and descriptions that may
+        not be fully visible in the I4 illustration. Screen readers access
+        them on all screen sizes via sr-only.
+      */}
+      <section className="sk-section sk-section--alt sk-section--layers" aria-labelledby="sk-layers-heading">
         <div className="sk-section__inner">
           <p className="sk-eyebrow">Architecture</p>
           <h2 id="sk-layers-heading" className="sk-section__heading">The system in four layers</h2>
@@ -429,6 +546,11 @@ export function SkrewwwCaseStudy() {
       </section>
 
       {/* ── 5. KEEPING FIGMA AND REACT IN STEP ──────────── */}
+      {/*
+        I5 and I5b are diagram-only illustrations (text lives in the image).
+        On mobile: tap triggers full-screen lightbox; hint "Tap to enlarge" shown.
+        On desktop: hint hidden, button styled as non-interactive.
+      */}
       <section className="sk-section" aria-labelledby="sk-parity-heading">
         <div className="sk-section__inner">
           <p className="sk-eyebrow">Parity</p>
@@ -442,39 +564,56 @@ export function SkrewwwCaseStudy() {
             code, named the same way.
           </p>
           <figure className="sk-section__illustration">
-            <img
-              src={illI5}
-              alt="Figma and React side by side, connected by a shared token chain"
-              loading="lazy"
-              decoding="async"
-              width="1440"
-              height="720"
-            />
+            <button
+              className="sk-lightbox-trigger"
+              onClick={() => openLightbox({
+                src: illI5,
+                alt: 'Figma and React side by side, connected by a shared token chain',
+              })}
+              aria-haspopup="dialog"
+            >
+              <img
+                src={illI5}
+                alt="Figma and React side by side, connected by a shared token chain"
+                loading="lazy"
+                decoding="async"
+                width="1440"
+                height="720"
+              />
+              <span className="sk-lightbox-hint" aria-hidden="true">Tap to enlarge</span>
+            </button>
           </figure>
-          <div className="sk-parity-grid">
-            <figure className="sk-parity-fig">
+          <figure className="sk-section__illustration sk-section__illustration--captioned">
+            <button
+              className="sk-lightbox-trigger"
+              onClick={() => openLightbox({
+                src: illI5b,
+                alt: 'Button in Figma and in React: three variants, three sizes and five states, with the same names on both sides.',
+              })}
+              aria-haspopup="dialog"
+            >
               <img
-                src="/images/case-studies/skrewww/evidence/button-component-set.webp"
-                alt="Button component set in Figma showing all variants and states"
+                src={illI5b}
+                alt="Button in Figma and in React: three variants, three sizes and five states, with the same names on both sides."
                 loading="lazy"
                 decoding="async"
+                width="1440"
+                height="732"
               />
-              <figcaption>Figma component set</figcaption>
-            </figure>
-            <figure className="sk-parity-fig">
-              <img
-                src="/images/case-studies/skrewww/evidence/button-presentation-v2.webp"
-                alt="Button component rendered in React showing matching variants"
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>React render</figcaption>
-            </figure>
-          </div>
+              <span className="sk-lightbox-hint" aria-hidden="true">Tap to enlarge</span>
+            </button>
+            <figcaption className="sk-illustration-caption">
+              Illustration of the Button in Figma and in React. Variants, sizes and states match the real component.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       {/* ── 6. ONE SWITCH, A DIFFERENT BRAND ────────────── */}
+      {/*
+        I6 is a diagram (Shape×Surface matrix). Lightbox on mobile.
+        LiveSwitcher below is interactive — not a duplicate of I6.
+      */}
       <section className="sk-section sk-section--alt" aria-labelledby="sk-switch-heading">
         <div className="sk-section__inner">
           <p className="sk-eyebrow">Style system</p>
@@ -488,20 +627,34 @@ export function SkrewwwCaseStudy() {
             This is validated on three components so far.
           </p>
           <figure className="sk-section__illustration">
-            <img
-              src={illI6}
-              alt="Shape and Surface mode matrix showing all 15 combinations across five shapes and three surfaces"
-              loading="lazy"
-              decoding="async"
-              width="1440"
-              height="716"
-            />
+            <button
+              className="sk-lightbox-trigger"
+              onClick={() => openLightbox({
+                src: illI6,
+                alt: 'Shape and Surface mode matrix showing all 15 combinations across five shapes and three surfaces',
+              })}
+              aria-haspopup="dialog"
+            >
+              <img
+                src={illI6}
+                alt="Shape and Surface mode matrix showing all 15 combinations across five shapes and three surfaces"
+                loading="lazy"
+                decoding="async"
+                width="1440"
+                height="716"
+              />
+              <span className="sk-lightbox-hint" aria-hidden="true">Tap to enlarge</span>
+            </button>
           </figure>
           <LiveSwitcher />
         </div>
       </section>
 
       {/* ── 7. BUILT FOR AI TOOLS TOO ───────────────────── */}
+      {/*
+        I7 is a diagram (Agent Kit + Guard flow). Lightbox on mobile.
+        The prose body text is NOT duplicated in the illustration.
+      */}
       <section className="sk-section" aria-labelledby="sk-ai-heading">
         <div className="sk-section__inner">
           <p className="sk-eyebrow">Agent Kit</p>
@@ -513,14 +666,24 @@ export function SkrewwwCaseStudy() {
             offline checker that flags code which breaks the rules.
           </p>
           <figure className="sk-section__illustration">
-            <img
-              src={illI7}
-              alt="Agent Kit and Guard: component contracts feeding an AI tool, Guard checking the output"
-              loading="lazy"
-              decoding="async"
-              width="1440"
-              height="720"
-            />
+            <button
+              className="sk-lightbox-trigger"
+              onClick={() => openLightbox({
+                src: illI7,
+                alt: 'Agent Kit and Guard: component contracts feeding an AI tool, Guard checking the output',
+              })}
+              aria-haspopup="dialog"
+            >
+              <img
+                src={illI7}
+                alt="Agent Kit and Guard: component contracts feeding an AI tool, Guard checking the output"
+                loading="lazy"
+                decoding="async"
+                width="1440"
+                height="720"
+              />
+              <span className="sk-lightbox-hint" aria-hidden="true">Tap to enlarge</span>
+            </button>
           </figure>
           <p className="sk-section__body">
             In an early internal test of 14 cases, hard errors dropped from 35 to 1. That is a
@@ -530,10 +693,25 @@ export function SkrewwwCaseStudy() {
       </section>
 
       {/* ── 8. WHAT IS NEXT ─────────────────────────────── */}
-      <section className="sk-section sk-section--alt" aria-labelledby="sk-next-heading">
+      {/*
+        sk-section--roadmap:
+        • Desktop: I8 illustration visible.
+                   .sk-roadmap__group--shipped and --planned are sr-only
+                   (duplicated in the I8 illustration).
+                   .sk-roadmap__group--pilot is KEPT VISIBLE — "Banking industry
+                   system" was added after the illustration was created and is
+                   NOT shown in I8.
+                   .sk-roadmap__group--concept is KEPT VISIBLE — it holds I9
+                   and supplementary prose not in I8.
+        • Mobile:  I8 illustration hidden (direct child of sk-section__inner).
+                   Full HTML roadmap shown.
+                   I9 inside --concept gets lightbox trigger.
+      */}
+      <section className="sk-section sk-section--alt sk-section--roadmap" aria-labelledby="sk-next-heading">
         <div className="sk-section__inner">
           <p className="sk-eyebrow">Roadmap</p>
           <h2 id="sk-next-heading" className="sk-section__heading">What is next</h2>
+          {/* I8: direct child of sk-section__inner — hidden on mobile via CSS */}
           <figure className="sk-section__illustration">
             <img
               src={illI8}
@@ -545,6 +723,7 @@ export function SkrewwwCaseStudy() {
             />
           </figure>
           <div className="sk-roadmap">
+            {/* sr-only on desktop (duplicated in I8 illustration) */}
             <div className="sk-roadmap__group sk-roadmap__group--shipped">
               <p className="sk-roadmap__label">Shipped</p>
               <ul className="sk-roadmap__list">
@@ -553,6 +732,7 @@ export function SkrewwwCaseStudy() {
                 ))}
               </ul>
             </div>
+            {/* ALWAYS VISIBLE — "In pilot" is NOT in the I8 illustration */}
             <div className="sk-roadmap__group sk-roadmap__group--pilot">
               <p className="sk-roadmap__label">In pilot</p>
               <ul className="sk-roadmap__list">
@@ -561,6 +741,7 @@ export function SkrewwwCaseStudy() {
                 ))}
               </ul>
             </div>
+            {/* sr-only on desktop (duplicated in I8 illustration) */}
             <div className="sk-roadmap__group sk-roadmap__group--planned">
               <p className="sk-roadmap__label">Planned, not built yet</p>
               <ul className="sk-roadmap__list">
@@ -569,17 +750,29 @@ export function SkrewwwCaseStudy() {
                 ))}
               </ul>
             </div>
+            {/* ALWAYS VISIBLE — has I9 (diagram) + supplementary concept prose */}
             <div className="sk-roadmap__group sk-roadmap__group--concept">
               <p className="sk-roadmap__label">Concept</p>
+              {/* I9: diagram-only — lightbox on mobile */}
               <figure className="sk-section__illustration">
-                <img
-                  src={illI9}
-                  alt="Agentic UI Builder concept: planner, picker and Guard agents working in sequence"
-                  loading="lazy"
-                  decoding="async"
-                  width="1440"
-                  height="620"
-                />
+                <button
+                  className="sk-lightbox-trigger"
+                  onClick={() => openLightbox({
+                    src: illI9,
+                    alt: 'Agentic UI Builder concept: planner, picker and Guard agents working in sequence',
+                  })}
+                  aria-haspopup="dialog"
+                >
+                  <img
+                    src={illI9}
+                    alt="Agentic UI Builder concept: planner, picker and Guard agents working in sequence"
+                    loading="lazy"
+                    decoding="async"
+                    width="1440"
+                    height="620"
+                  />
+                  <span className="sk-lightbox-hint" aria-hidden="true">Tap to enlarge</span>
+                </button>
               </figure>
               <p className="sk-roadmap__concept-note">
                 An Agentic UI Builder where several agents work together: one plans a screen, one
