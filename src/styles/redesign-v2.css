@@ -1496,14 +1496,14 @@ body {
   padding: 0;
   border-radius: 10px;
   overflow: hidden;
-  background: var(--v2-ground-alt);
+  background: transparent; /* SVGs carry their own rounded bg; transparent avoids corner halo */
 }
 
 .sk-section__illustration img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  /* No border-radius here — figure overflow:hidden + border-radius handles clipping */
 }
 
 .sk-section__illustration--inline {
@@ -1643,15 +1643,13 @@ body {
  * Applies to:
  *   - sk-section--who   : .sk-audience-grid  (I3 cards)
  *   - sk-section--layers: .sk-layers         (I4 layer rows)
- *   - sk-section--roadmap: Shipped and Planned groups only
- *     (Pilot group stays visible — not in I8 illustration;
- *      Concept group stays visible — has I9 and supplementary text)
+ *
+ * Note: roadmap Shipped/Planned were sr-only when I8 illustrated them;
+ * I8 has been removed so they now display as normal HTML content.
  */
 @media (min-width: 768px) {
   .sk-section--who .sk-audience-grid,
-  .sk-section--layers .sk-layers,
-  .sk-section--roadmap .sk-roadmap__group--shipped,
-  .sk-section--roadmap .sk-roadmap__group--planned {
+  .sk-section--layers .sk-layers {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1667,19 +1665,15 @@ body {
 /*
  * Mobile (<768px): hide illustration where HTML duplicates it;
  * show the HTML text content instead.
- *
- * Uses direct child selector for I8 to avoid hiding I9 (which is
- * nested inside .sk-roadmap and must stay visible for lightbox).
  */
 @media (max-width: 767px) {
   /* Hide I3 illustration; show .sk-audience-grid */
   .sk-section--who .sk-section__illustration,
   /* Hide I4 illustration; show .sk-layers */
-  .sk-section--layers .sk-section__illustration,
-  /* Hide I8 illustration (direct child only, not I9 inside .sk-roadmap) */
-  .sk-section--roadmap .sk-section__inner > .sk-section__illustration {
+  .sk-section--layers .sk-section__illustration {
     display: none;
   }
+  /* Note: I8 roadmap illustration removed; no mobile hide needed for roadmap */
 }
 
 /* ── Reasons (Why I built it) ─────────────────────────── */

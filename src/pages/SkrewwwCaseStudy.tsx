@@ -27,7 +27,6 @@ import illI5 from '../assets/case-studies/skrewww/illustrations/i5-parity.svg'
 import illI5b from '../assets/case-studies/skrewww/illustrations/i5b-button.svg'
 import illI6 from '../assets/case-studies/skrewww/illustrations/i6-shape-surface.svg'
 import illI7 from '../assets/case-studies/skrewww/illustrations/i7-ai-layer.svg'
-import illI8 from '../assets/case-studies/skrewww/illustrations/i8-roadmap.svg'
 import illI8b from '../assets/case-studies/skrewww/illustrations/i8b-banking.svg'
 import illI9 from '../assets/case-studies/skrewww/illustrations/i9-agentic.svg'
 
@@ -712,19 +711,8 @@ export function SkrewwwCaseStudy() {
         <div className="sk-section__inner">
           <p className="sk-eyebrow">Roadmap</p>
           <h2 id="sk-next-heading" className="sk-section__heading">What is next</h2>
-          {/* I8: direct child of sk-section__inner — hidden on mobile via CSS */}
-          <figure className="sk-section__illustration">
-            <img
-              src={illI8}
-              alt="Three columns: Shipped, Planned, Concept — roadmap overview"
-              loading="lazy"
-              decoding="async"
-              width="1440"
-              height="540"
-            />
-          </figure>
           <div className="sk-roadmap">
-            {/* sr-only on desktop (duplicated in I8 illustration) */}
+            {/* I8 illustration removed (was stale — showed Banking as Shipped) */}
             <div className="sk-roadmap__group sk-roadmap__group--shipped">
               <p className="sk-roadmap__label">Shipped</p>
               <ul className="sk-roadmap__list">
