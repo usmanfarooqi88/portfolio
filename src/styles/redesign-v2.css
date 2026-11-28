@@ -1287,9 +1287,26 @@ body {
   margin-bottom: var(--stack-eyebrow);
 }
 
+/* ── Skrewww topnav alignment override ───────────────────
+   Aligns back link's left edge with the 1280px hero container.
+   .sk-page is Skrewww-only; CaseStudyPage and SkrewwwTechnical
+   (.cs2-page) are unaffected.
+   ─────────────────────────────────────────────────────── */
+.sk-page .cs2-topnav {
+  padding: calc(var(--nav-h) + 32px) 5vw 0;
+}
+
+.sk-page .cs2-topnav__inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 0;
+}
+
 /* ── Hero section ─────────────────────────────────────── */
 .sk-hero {
-  padding: calc(var(--nav-h) + var(--section-y)) 5vw var(--section-y);
+  /* topnav above already clears the nav bar; this gap is
+     back-link → eyebrow spacing only */
+  padding: clamp(32px, 3vw, 48px) 5vw var(--section-y);
 }
 
 .sk-hero__inner {
@@ -1303,7 +1320,7 @@ body {
 .sk-hero__text {
   display: flex;
   flex-direction: column;
-  margin-bottom: clamp(28px, 3vw, 44px);
+  margin-bottom: clamp(48px, 4.5vw, 72px);
 }
 
 .sk-hero__banner {
@@ -1491,6 +1508,24 @@ body {
 
 .sk-section__illustration--inline {
   margin-bottom: 1.25rem;
+}
+
+.sk-section__illustration--captioned {
+  overflow: visible; /* let figcaption sit below rounded image */
+}
+
+.sk-section__illustration--captioned img {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sk-illustration-caption {
+  margin: 0.6rem 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--dark-navy);
+  opacity: 0.55;
+  text-align: center;
 }
 
 /* ── Reasons (Why I built it) ─────────────────────────── */
@@ -1868,8 +1903,13 @@ body {
 
 /* ── Mobile (<768px) ──────────────────────────────────── */
 @media (max-width: 767px) {
+  .sk-page .cs2-topnav {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
   .sk-hero {
-    padding: calc(var(--nav-h) + 48px) 24px 48px;
+    padding: 40px 24px 48px;
   }
 
   .sk-section,
