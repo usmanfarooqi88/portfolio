@@ -20,6 +20,17 @@ import { Link } from 'react-router-dom'
 import { getRouteMeta } from '../data/routeMeta'
 import { applyPageMeta, resetPageMeta } from '../utils/seo'
 
+/* ── Illustration imports (Vite content-hashed) ──────── */
+import illI1 from '../assets/case-studies/skrewww/illustrations/i1-hero.webp'
+import illI2 from '../assets/case-studies/skrewww/illustrations/i2-problem.svg'
+import illI3 from '../assets/case-studies/skrewww/illustrations/i3-who.svg'
+import illI4 from '../assets/case-studies/skrewww/illustrations/i4-layers.svg'
+import illI5 from '../assets/case-studies/skrewww/illustrations/i5-parity.svg'
+import illI6 from '../assets/case-studies/skrewww/illustrations/i6-shape-surface.svg'
+import illI7 from '../assets/case-studies/skrewww/illustrations/i7-ai-layer.svg'
+import illI8 from '../assets/case-studies/skrewww/illustrations/i8-roadmap.svg'
+import illI9 from '../assets/case-studies/skrewww/illustrations/i9-agentic.svg'
+
 /* ── Types ───────────────────────────────────────────── */
 
 type ShapeMode = 'Sharp' | 'Rounded' | 'Pill' | 'Squircle' | 'Brand'
@@ -284,7 +295,7 @@ export function SkrewwwCaseStudy() {
 
           <div className="sk-hero__image">
             <img
-              src="/images/case-studies/skrewww/illustrations/i1-hero.webp"
+              src={illI1}
               alt="One design system driving three outputs: Figma, React and AI"
               loading="eager"
               decoding="async"
@@ -305,7 +316,7 @@ export function SkrewwwCaseStudy() {
           </p>
           <figure className="sk-section__illustration">
             <img
-              src="/images/case-studies/skrewww/illustrations/i2-problem.svg"
+              src={illI2}
               alt="Two timelines: one drifting apart, one kept in step by a shared system"
               loading="lazy"
               decoding="async"
@@ -353,7 +364,7 @@ export function SkrewwwCaseStudy() {
           <h2 id="sk-who-heading" className="sk-section__heading">Who it helps</h2>
           <figure className="sk-section__illustration">
             <img
-              src="/images/case-studies/skrewww/illustrations/i3-who.svg"
+              src={illI3}
               alt="Four user types: designer, developer, product manager, AI agent"
               loading="lazy"
               decoding="async"
@@ -384,7 +395,7 @@ export function SkrewwwCaseStudy() {
           <h2 id="sk-layers-heading" className="sk-section__heading">The system in four layers</h2>
           <figure className="sk-section__illustration">
             <img
-              src="/images/case-studies/skrewww/illustrations/i4-layers.svg"
+              src={illI4}
               alt="Four stacked layers: Foundation, Component Library, Style Systems, Industry Systems"
               loading="lazy"
               decoding="async"
@@ -427,7 +438,7 @@ export function SkrewwwCaseStudy() {
           </p>
           <figure className="sk-section__illustration">
             <img
-              src="/images/case-studies/skrewww/illustrations/i5-parity.svg"
+              src={illI5}
               alt="Figma and React side by side, connected by a shared token chain"
               loading="lazy"
               decoding="async"
@@ -473,7 +484,7 @@ export function SkrewwwCaseStudy() {
           </p>
           <figure className="sk-section__illustration">
             <img
-              src="/images/case-studies/skrewww/illustrations/i6-shape-surface.svg"
+              src={illI6}
               alt="Shape and Surface mode matrix showing all 15 combinations across five shapes and three surfaces"
               loading="lazy"
               decoding="async"
@@ -498,7 +509,7 @@ export function SkrewwwCaseStudy() {
           </p>
           <figure className="sk-section__illustration">
             <img
-              src="/images/case-studies/skrewww/illustrations/i7-ai-layer.svg"
+              src={illI7}
               alt="Agent Kit and Guard: component contracts feeding an AI tool, Guard checking the output"
               loading="lazy"
               decoding="async"
@@ -520,7 +531,7 @@ export function SkrewwwCaseStudy() {
           <h2 id="sk-next-heading" className="sk-section__heading">What is next</h2>
           <figure className="sk-section__illustration">
             <img
-              src="/images/case-studies/skrewww/illustrations/i8-roadmap.svg"
+              src={illI8}
               alt="Three columns: Shipped, Planned, Concept — roadmap overview"
               loading="lazy"
               decoding="async"
@@ -549,7 +560,7 @@ export function SkrewwwCaseStudy() {
               <p className="sk-roadmap__label">Concept</p>
               <figure className="sk-section__illustration sk-section__illustration--inline">
                 <img
-                  src="/images/case-studies/skrewww/illustrations/i9-agentic.svg"
+                  src={illI9}
                   alt="Agentic UI Builder concept: planner, picker and Guard agents working in sequence"
                   loading="lazy"
                   decoding="async"
