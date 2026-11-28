@@ -1681,6 +1681,18 @@ body {
     height: auto;
     margin: 0 auto;
   }
+
+  /* Shrink illustration frame to hug the 343px mobile SVG — eliminates empty side bands at 480-767px */
+  .sk-section__illustration {
+    max-width: 343px;
+    margin-inline: auto;
+  }
+  /* Roadmap illustrations remain edge-to-edge inside their groups */
+  .sk-roadmap__group--pilot .sk-section__illustration,
+  .sk-roadmap__group--concept .sk-section__illustration {
+    max-width: 100%;
+    margin-inline: 0;
+  }
 }
 
 /* ── Reasons (Why I built it) ─────────────────────────── */
