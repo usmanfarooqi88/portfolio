@@ -1534,8 +1534,8 @@ body {
 
 /*
  * Wraps diagram-only illustrations (I5, I5b, I6, I7, I9).
- * On desktop: styled as non-interactive (cursor: default, no hint).
- * On mobile: cursor: zoom-in, "Tap to enlarge" hint shown below.
+ * Lightbox currently disabled (LIGHTBOX_ENABLED=false in component).
+ * cursor: default + hint hidden at all breakpoints until re-enabled.
  */
 .sk-lightbox-trigger {
   display: block;
@@ -1544,7 +1544,7 @@ body {
   border: none;
   padding: 0;
   margin: 0;
-  cursor: zoom-in;
+  cursor: default;
   text-align: left;
   -webkit-tap-highlight-color: transparent;
 }
@@ -1555,24 +1555,9 @@ body {
   border-radius: 2px;
 }
 
-/* hint text shown on mobile below each diagram thumbnail */
+/* hint text — hidden at all breakpoints while lightbox is disabled */
 .sk-lightbox-hint {
-  display: block;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--dark-navy);
-  opacity: 0.5;
-  text-align: center;
-  margin-top: 6px;
-}
-
-@media (min-width: 768px) {
-  .sk-lightbox-trigger {
-    cursor: default;
-  }
-  .sk-lightbox-hint {
-    display: none;
-  }
+  display: none;
 }
 
 /* ── Lightbox overlay ─────────────────────────────────── */
@@ -1955,28 +1940,51 @@ body {
 }
 
 .sk-roadmap__group {
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 24px;
 }
 
 .sk-roadmap__group--shipped {
   background: rgba(22,163,74,0.08);
-  border: 1.5px solid rgba(22,163,74,0.2);
+  border: 1px solid var(--soft-border);
 }
 
 .sk-roadmap__group--planned {
   background: rgba(37,99,235,0.07);
-  border: 1.5px solid rgba(37,99,235,0.18);
+  border: 1px solid var(--soft-border);
 }
 
 .sk-roadmap__group--pilot {
   background: rgba(108,76,242,0.07);
-  border: 1.5px solid rgba(108,76,242,0.2);
+  border: 1px solid var(--soft-border);
 }
 
 .sk-roadmap__group--concept {
   background: rgba(161,96,19,0.07);
-  border: 1.5px solid rgba(161,96,19,0.18);
+  border: 1px solid var(--soft-border);
+}
+
+/* ── Roadmap images (i8b/i9): edge-to-edge inside group on mobile ─ */
+/* On mobile, remove group padding so illustration reaches the group border */
+@media (max-width: 767px) {
+  .sk-roadmap__group--pilot,
+  .sk-roadmap__group--concept {
+    padding: 0;
+    overflow: hidden; /* let border-radius clip the image edges */
+  }
+  .sk-roadmap__group--pilot .sk-roadmap__label,
+  .sk-roadmap__group--pilot .sk-roadmap__item,
+  .sk-roadmap__group--concept .sk-roadmap__label,
+  .sk-roadmap__group--concept .sk-roadmap__concept-note {
+    padding: 16px 16px 0;
+  }
+  /* illustration figures inside roadmap: no extra border/radius — group is the frame */
+  .sk-roadmap__group--pilot .sk-section__illustration,
+  .sk-roadmap__group--concept .sk-section__illustration {
+    border: none;
+    border-radius: 0;
+    margin: 12px 0 0;
+  }
 }
 
 .sk-roadmap__label {

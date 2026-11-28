@@ -754,18 +754,19 @@ export function SkrewwwCaseStudy() {
             <div className="sk-roadmap__group sk-roadmap__group--pilot">
               <p className="sk-roadmap__label">In pilot</p>
               <p className="sk-roadmap__item" style={{ marginBottom: '16px' }}>Banking industry system</p>
-              <picture>
-                <source media="(max-width: 767px)" srcSet={illM8b} />
-                <img
-                  src={illI8b}
-                  alt="Banking pilot: Banking Account Card, Balance Summary and Transaction Row, shown with sample data."
-                  loading="lazy"
-                  decoding="async"
-                  width="1440"
-                  height="560"
-                  style={{ width: '100%', height: 'auto', borderRadius: '8px', display: 'block' }}
-                />
-              </picture>
+              <figure className="sk-section__illustration">
+                <picture>
+                  <source media="(max-width: 767px)" srcSet={illM8b} />
+                  <img
+                    src={illI8b}
+                    alt="Banking pilot: Banking Account Card, Balance Summary and Transaction Row, shown with sample data."
+                    loading="lazy"
+                    decoding="async"
+                    width="1440"
+                    height="560"
+                  />
+                </picture>
+              </figure>
             </div>
             {/* sr-only on desktop (duplicated in I8 illustration) */}
             <div className="sk-roadmap__group sk-roadmap__group--planned">
