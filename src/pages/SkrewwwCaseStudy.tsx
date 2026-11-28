@@ -284,8 +284,8 @@ export function SkrewwwCaseStudy() {
 
           <div className="sk-hero__image">
             <img
-              src="/images/case-studies/skrewww/hero.webp"
-              alt="Skrewww design system overview"
+              src="/images/case-studies/skrewww/illustrations/i1-hero.webp"
+              alt="One design system driving three outputs: Figma, React and AI"
               loading="eager"
               decoding="async"
               width="800"
@@ -303,6 +303,14 @@ export function SkrewwwCaseStudy() {
           <p className="sk-section__lead">
             Four problems kept coming back, so I built one answer to all of them.
           </p>
+          <figure className="sk-section__illustration">
+            <img
+              src="/images/case-studies/skrewww/illustrations/i2-problem.webp"
+              alt="Two timelines: one drifting apart, one kept in step by a shared system"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
           <ol className="sk-reasons">
             <li className="sk-reason">
               <span className="sk-reason__number">1</span>
@@ -341,6 +349,14 @@ export function SkrewwwCaseStudy() {
         <div className="sk-section__inner">
           <p className="sk-eyebrow">Audience</p>
           <h2 id="sk-who-heading" className="sk-section__heading">Who it helps</h2>
+          <figure className="sk-section__illustration">
+            <img
+              src="/images/case-studies/skrewww/illustrations/i3-who.webp"
+              alt="Four user types: designer, developer, product manager, AI agent"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
           <div className="sk-audience-grid">
             {[
               { role: 'Designers', copy: 'Start from tested components and variables instead of drawing a button again.' },
@@ -362,6 +378,14 @@ export function SkrewwwCaseStudy() {
         <div className="sk-section__inner">
           <p className="sk-eyebrow">Architecture</p>
           <h2 id="sk-layers-heading" className="sk-section__heading">The system in four layers</h2>
+          <figure className="sk-section__illustration">
+            <img
+              src="/images/case-studies/skrewww/illustrations/i4-layers.webp"
+              alt="Four stacked layers: Foundation, Component Library, Style Systems, Industry Systems"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
           <div className="sk-layers">
             {[
               { layer: 'Foundation',         desc: 'Tokens, type, spacing, colour',              status: 'complete',   statusLabel: 'Complete' },
@@ -395,6 +419,14 @@ export function SkrewwwCaseStudy() {
             The Button is the clearest example: same variants, sizes and states in Figma and in
             code, named the same way.
           </p>
+          <figure className="sk-section__illustration">
+            <img
+              src="/images/case-studies/skrewww/illustrations/i5-parity.webp"
+              alt="Figma and React side by side, connected by a shared token chain"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
           <div className="sk-parity-grid">
             <figure className="sk-parity-fig">
               <img
@@ -431,6 +463,14 @@ export function SkrewwwCaseStudy() {
           <p className="sk-section__body">
             This is validated on three components so far.
           </p>
+          <figure className="sk-section__illustration">
+            <img
+              src="/images/case-studies/skrewww/illustrations/i6-shape-surface.webp"
+              alt="Shape and Surface mode matrix showing all 15 combinations across five shapes and three surfaces"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
           <LiveSwitcher />
         </div>
       </section>
@@ -446,6 +486,14 @@ export function SkrewwwCaseStudy() {
             recipes such as a validated text field or a destructive confirmation. Guard is a small
             offline checker that flags code which breaks the rules.
           </p>
+          <figure className="sk-section__illustration">
+            <img
+              src="/images/case-studies/skrewww/illustrations/i7-ai-layer.webp"
+              alt="Agent Kit and Guard: component contracts feeding an AI tool, Guard checking the output"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
           <p className="sk-section__body">
             In an early internal test of 14 cases, hard errors dropped from 35 to 1. That is a
             small test I ran myself, so I read it as a good sign, not a benchmark.
@@ -458,6 +506,14 @@ export function SkrewwwCaseStudy() {
         <div className="sk-section__inner">
           <p className="sk-eyebrow">Roadmap</p>
           <h2 id="sk-next-heading" className="sk-section__heading">What is next</h2>
+          <figure className="sk-section__illustration">
+            <img
+              src="/images/case-studies/skrewww/illustrations/i8-roadmap.webp"
+              alt="Three columns: Shipped, Planned, Concept — roadmap overview"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
           <div className="sk-roadmap">
             <div className="sk-roadmap__group sk-roadmap__group--shipped">
               <p className="sk-roadmap__label">Shipped</p>
@@ -477,6 +533,14 @@ export function SkrewwwCaseStudy() {
             </div>
             <div className="sk-roadmap__group sk-roadmap__group--concept">
               <p className="sk-roadmap__label">Concept</p>
+              <figure className="sk-section__illustration sk-section__illustration--inline">
+                <img
+                  src="/images/case-studies/skrewww/illustrations/i9-agentic.webp"
+                  alt="Agentic UI Builder concept: planner, picker and Guard agents working in sequence"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
               <p className="sk-roadmap__concept-note">
                 An Agentic UI Builder where several agents work together: one plans a screen, one
                 picks components, one checks it with Guard. Cloudflare's Agents SDK is my
