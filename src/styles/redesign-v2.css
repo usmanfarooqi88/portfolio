@@ -1513,11 +1513,13 @@ body {
 }
 
 .sk-section__illustration--captioned {
-  overflow: visible; /* let figcaption sit below rounded image */
+  overflow: visible; /* let figcaption sit below the image frame */
 }
 
-.sk-section__illustration--captioned img {
-  border-radius: 10px;
+/* Clip the image inside the button wrapper, not on the figure (figcaption must remain visible) */
+.sk-section__illustration--captioned .sk-lightbox-trigger {
+  border-radius: 12px;
+  border: 1px solid var(--soft-border);
   overflow: hidden;
 }
 
