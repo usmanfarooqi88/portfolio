@@ -93,15 +93,15 @@ export const caseStudies: CaseStudy[] = [
     heroVideo: '/images/projects/skrewww.webm',
     category: ['Design Systems', 'AI', 'Tokens', 'React', 'Figma'],
     description:
-      'A design system connecting Figma, tokens, reusable components, documentation and React into one design-to-code foundation.',
+      'A design system for Figma, React and AI: 58 React components, 23 free / 52 Pro Figma components, and 58 machine-readable contracts for AI agents.',
     blocks: skrewwwBlocks,
     overview: {
       description:
         'Skrewww is an AI-first design system platform connecting Figma, tokens, components, documentation and React. Built to be read by designers, developers and coding agents.',
       keyPoints: [
-        '63 documented components adapting through tokens, never forks',
-        '225 variables across 7 Pro Figma collections (live audit)',
-        'Agent Kit contracts and Guard Beta for AI-safe consumption',
+        '58 React components (27 stable, 31 beta) and 23 free / 52 Pro Figma components',
+        '225 variables across 7 Pro Figma collections',
+        '58 component contracts for AI agents, plus Guard for offline validation',
       ],
     },
     challenge: {

@@ -28,7 +28,7 @@ export const skrewwwBlocks: CaseStudyBlock[] = [
     description:
       'Verified scope, documented components and agent contracts from the public platform; variable totals from live Skrewww Pro Figma (Sep 2026). Not all 225 variables are equally mature foundation tokens.',
     items: [
-      { metric: 'Documented components', value: '63' },
+      { metric: 'React components', value: '58' },
       { metric: 'Pro Figma variables', value: '225 / 7' },
       { metric: 'Agent contracts', value: '55' },
     ],

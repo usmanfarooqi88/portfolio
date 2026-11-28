@@ -68,7 +68,17 @@ const caseStudyRoutes: RouteMeta[] = caseStudies.map((cs) => ({
   ogImage: absImage(cs.heroImage),
 }))
 
-export const routeMeta: RouteMeta[] = [...staticRoutes, ...caseStudyRoutes]
+const skrewwwTechnicalRoute: RouteMeta = {
+  path: '/case-studies/skrewww-design-system/technical',
+  title: 'Skrewww: Technical Deep Dive | Usman Zahid Farooqi',
+  description:
+    'Token chain, parity evidence, React API excerpts, Guard validation rules, and component contracts behind the Skrewww design system.',
+  ogType: 'article',
+  ogImage: absImage('/images/case-studies/skrewww/hero.jpg'),
+  ogImageDimensions: DEFAULT_OG_IMAGE_DIMENSIONS,
+}
+
+export const routeMeta: RouteMeta[] = [...staticRoutes, skrewwwTechnicalRoute, ...caseStudyRoutes]
 
 export function getRouteMeta(path: string): RouteMeta | undefined {
   return routeMeta.find((r) => r.path === path)

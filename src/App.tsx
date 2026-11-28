@@ -10,6 +10,12 @@ import { HomePage } from './pages/HomePage'
 const CaseStudyPage = lazy(() =>
   import('./pages/CaseStudyPage').then((m) => ({ default: m.CaseStudyPage })),
 )
+const SkrewwwCaseStudy = lazy(() =>
+  import('./pages/SkrewwwCaseStudy').then((m) => ({ default: m.SkrewwwCaseStudy })),
+)
+const SkrewwwTechnical = lazy(() =>
+  import('./pages/SkrewwwTechnical').then((m) => ({ default: m.SkrewwwTechnical })),
+)
 const WanderlyCaseStudy = lazy(() =>
   import('./pages/WanderlyCaseStudy').then((m) => ({ default: m.WanderlyCaseStudy })),
 )
@@ -59,6 +65,8 @@ function App() {
               <Route path="/work" element={<WorkPage />} />
               <Route path="/work/wanderly" element={<WanderlyCaseStudy />} />
               <Route path="/case-studies/happytenant-landlord-experience" element={<HappyTenantLandlordV3 />} />
+              <Route path="/case-studies/skrewww-design-system/technical" element={<SkrewwwTechnical />} />
+              <Route path="/case-studies/skrewww-design-system" element={<SkrewwwCaseStudy />} />
               <Route path="/case-studies/:slug" element={<CaseStudyPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
