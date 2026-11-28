@@ -28,6 +28,7 @@ import illI5b from '../assets/case-studies/skrewww/illustrations/i5b-button.svg'
 import illI6 from '../assets/case-studies/skrewww/illustrations/i6-shape-surface.svg'
 import illI7 from '../assets/case-studies/skrewww/illustrations/i7-ai-layer.svg'
 import illI8 from '../assets/case-studies/skrewww/illustrations/i8-roadmap.svg'
+import illI8b from '../assets/case-studies/skrewww/illustrations/i8b-banking.svg'
 import illI9 from '../assets/case-studies/skrewww/illustrations/i9-agentic.svg'
 
 /* ── Types ───────────────────────────────────────────── */
@@ -735,11 +736,16 @@ export function SkrewwwCaseStudy() {
             {/* ALWAYS VISIBLE — "In pilot" is NOT in the I8 illustration */}
             <div className="sk-roadmap__group sk-roadmap__group--pilot">
               <p className="sk-roadmap__label">In pilot</p>
-              <ul className="sk-roadmap__list">
-                {['Banking industry system'].map((item) => (
-                  <li key={item} className="sk-roadmap__item">{item}</li>
-                ))}
-              </ul>
+              <p className="sk-roadmap__item" style={{ marginBottom: '16px' }}>Banking industry system</p>
+              <img
+                src={illI8b}
+                alt="Banking pilot: Banking Account Card, Balance Summary and Transaction Row, shown with sample data."
+                loading="lazy"
+                decoding="async"
+                width="1440"
+                height="560"
+                style={{ width: '100%', height: 'auto', borderRadius: '8px', display: 'block' }}
+              />
             </div>
             {/* sr-only on desktop (duplicated in I8 illustration) */}
             <div className="sk-roadmap__group sk-roadmap__group--planned">
