@@ -1514,6 +1514,9 @@ body {
 
 .sk-section__illustration--captioned {
   overflow: visible; /* let figcaption sit below the image frame */
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 
 /* Clip the image inside the button wrapper, not on the figure (figcaption must remain visible) */
