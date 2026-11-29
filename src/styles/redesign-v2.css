@@ -1687,11 +1687,11 @@ body {
     max-width: 343px;
     margin-inline: auto;
   }
-  /* Roadmap illustrations remain edge-to-edge inside their groups */
-  .sk-roadmap__group--pilot .sk-section__illustration,
-  .sk-roadmap__group--concept .sk-section__illustration {
+  /* Hero banner also hugs the 343px mobile SVG */
+  .sk-hero__banner {
+    width: fit-content;
     max-width: 100%;
-    margin-inline: 0;
+    margin-inline: auto;
   }
 }
 
@@ -1996,11 +1996,13 @@ body {
     padding: 16px 16px 0;
   }
   /* illustration figures inside roadmap: no extra border/radius — group is the frame */
+  /* margin-inline: auto (from general mobile rule) centres the 343px figure in the full-width group */
   .sk-roadmap__group--pilot .sk-section__illustration,
   .sk-roadmap__group--concept .sk-section__illustration {
     border: none;
     border-radius: 0;
-    margin: 12px 0 0;
+    margin-top: 12px;
+    margin-bottom: 0;
   }
 }
 
