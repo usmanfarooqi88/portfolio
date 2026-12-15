@@ -322,7 +322,7 @@ type SharedButtonProps = {
     type: 'text',
     id: 'sk-arch-intro',
     content:
-      'Skrewww scopes every decision to one of four platform layers. Status on the public site is current reality: Foundation and Component Library are complete; Style Systems are validated on a small set first; Industry Systems start as pilots that inherit the core.',
+      'Skrewww scopes every decision to one of four platform layers. Status on the public site is current reality: Foundation and Component Library are in use with improvements ongoing; Style Systems are validated on a small set first; Industry Systems start as pilots that inherit the core.',
   },
   {
     type: 'image',
@@ -341,12 +341,12 @@ type SharedButtonProps = {
       {
         label: '01 · Foundation',
         detail: 'Tokens, color, type, spacing, radius, elevation, motion, icons, accessibility',
-        status: 'Complete',
+        status: 'In use, improving',
       },
       {
         label: '02 · Component Library',
         detail: 'Actions, Forms, Navigation, Feedback, Containers & Overlays, Content & Data',
-        status: 'Complete',
+        status: 'In use, improving',
       },
       {
         label: '03 · Style Systems',

@@ -1,0 +1,5 @@
+.env*
+.claude/
+example/
+node_modules/
+dist/

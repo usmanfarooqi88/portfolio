@@ -1,16 +1,23 @@
 import { projects, type Project } from './projects'
 
 /**
- * Homepage Featured Product Work order.
- * Reorder this array to change the homepage sequence : no markup changes needed.
+ * Homepage hero carousel — top 3 featured, visually prominent.
+ * Shown in the sticky horizontal WorkCarousel.
  */
 export const FEATURED_PRODUCT_IDS = [
   'skrewww',
-  'happytenant-tenant',
   'happytenant-landlord',
-  'heard-app',
-  'danat-behavior',
   'wanderly',
+] as const
+
+/**
+ * Homepage “More work” section — quieter compact treatment below the carousel.
+ * Keep every project accessible; nothing is deleted.
+ */
+export const MORE_WORK_IDS = [
+  'danat-behavior',
+  'happytenant-tenant',
+  'heard-app',
   'nhr-hotels',
   'nozul-website',
 ] as const
@@ -35,6 +42,10 @@ export function getProjectsByIds(ids: readonly string[]): Project[] {
 
 export function getFeaturedProductWork(): Project[] {
   return getProjectsByIds(FEATURED_PRODUCT_IDS)
+}
+
+export function getMoreWork(): Project[] {
+  return getProjectsByIds(MORE_WORK_IDS)
 }
 
 export function getEditorialWork(): Project[] {

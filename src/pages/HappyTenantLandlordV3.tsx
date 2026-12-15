@@ -97,6 +97,7 @@ export function HappyTenantLandlordV3() {
             <div><dt>Role</dt><dd>Senior Product Designer</dd></div>
             <div><dt>Timeline</dt><dd>Contributed during LAVA Brands tenure · Jul 2024 – Jan 2026</dd></div>
             <div><dt>Status</dt><dd>Prototype / design</dd></div>
+            <div><dt>Scope</dt><dd>UI redesign on existing architecture</dd></div>
           </dl>
           <div className="htl3-hero__tags" role="list" aria-label="Project categories">
             {['Product Design', 'PropTech', 'Mobile', 'SaaS', 'B2B'].map((tag) => (

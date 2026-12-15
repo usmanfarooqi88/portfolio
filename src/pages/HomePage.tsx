@@ -4,9 +4,10 @@ import { AboutPreview } from '../components/sections/AboutPreview'
 import { AwardsSection } from '../components/sections/AwardsSection'
 import { HeroSection } from '../components/sections/HeroSection'
 import { MarqueeBand } from '../components/sections/MarqueeBand'
-import { ProjectsSection } from '../components/sections/ProjectsSection'
 import { StatementSection } from '../components/sections/StatementSection'
 import { Preloader } from '../components/layout/Preloader'
+import { MoreWorkSection } from '../components/sections/MoreWorkSection'
+import { WorkCarousel } from '../components/sections/WorkCarousel'
 import { getRouteMeta } from '../data/routeMeta'
 import { applyPageMeta } from '../utils/seo'
 import { lenisResize } from '../lib/useLenis'
@@ -70,7 +71,8 @@ export function HomePage() {
       <div ref={contentRef}>
         <HeroSection preloaderDone={preloaderDone} />
         <StatementSection />
-        <ProjectsSection />
+        <WorkCarousel />
+        <MoreWorkSection />
         <MarqueeBand
           rows={[
             { text: 'Product & UX Design · Design Systems · Arabic & RTL Design · AI-assisted Design · ', color: 'var(--dark-navy)' },

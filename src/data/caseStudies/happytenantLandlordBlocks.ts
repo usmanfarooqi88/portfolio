@@ -18,7 +18,7 @@ export const happytenantLandlordBlocks: CaseStudyBlock[] = [
       { metric: 'Engagement', value: 'LAVA Brands' },
       { metric: 'Platform', value: 'Mobile app' },
       { metric: 'Status', value: 'Prototype / design' },
-      { metric: 'Scope', value: 'Portfolio · finance · operations' },
+      { metric: 'Scope', value: 'UI redesign on existing architecture' },
     ],
   },
 

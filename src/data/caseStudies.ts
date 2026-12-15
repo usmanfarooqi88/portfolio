@@ -161,7 +161,7 @@ export const caseStudies: CaseStudy[] = [
       tools: ['Figma', 'React', 'TypeScript', 'Design tokens', 'shadcn registry'],
       year: '2026',
       date: '2026',
-      status: 'Live',
+      status: 'Usable by AI and humans. Improvements ongoing.',
       liveUrl: 'https://skrewww.com',
       liveLabel: 'Visit Skrewww ↗',
     },

@@ -319,7 +319,7 @@ function StatTile({ value, label }: { value: string; label: string }) {
 }
 
 /* ── Status chip ──────────────────────────────────────── */
-function Chip({ label, tone }: { label: string; tone: 'complete' | 'validated' | 'pilot' }) {
+function Chip({ label, tone }: { label: string; tone: 'in-use' | 'validated' | 'pilot' }) {
   return <span className={`sk-chip sk-chip--${tone}`}>{label}</span>
 }
 
@@ -544,8 +544,8 @@ export function SkrewwwCaseStudy() {
           </figure>
           <div className="sk-layers">
             {[
-              { layer: 'Foundation',         desc: 'Tokens, type, spacing, colour',              status: 'complete',   statusLabel: 'Complete' },
-              { layer: 'Component Library',  desc: '58 React, 23 free / 52 Pro in Figma',        status: 'complete',   statusLabel: 'Complete' },
+              { layer: 'Foundation',         desc: 'Tokens, type, spacing, colour',              status: 'in-use',     statusLabel: 'In use, improving' },
+              { layer: 'Component Library',  desc: '58 React, 23 free / 52 Pro in Figma',        status: 'in-use',     statusLabel: 'In use, improving' },
               { layer: 'Style Systems',      desc: 'Shape and surface modes',                    status: 'validated',  statusLabel: 'Validated on 3 components' },
               { layer: 'Industry Systems',   desc: 'Banking first',                              status: 'pilot',      statusLabel: 'Pilot, 3 components' },
             ].map(({ layer, desc, status, statusLabel }) => (
@@ -553,7 +553,7 @@ export function SkrewwwCaseStudy() {
                 <div className="sk-layer-row__name">{layer}</div>
                 <div className="sk-layer-row__desc">{desc}</div>
                 <div className="sk-layer-row__status">
-                  <Chip label={statusLabel} tone={status as 'complete' | 'validated' | 'pilot'} />
+                  <Chip label={statusLabel} tone={status as 'in-use' | 'validated' | 'pilot'} />
                 </div>
               </div>
             ))}

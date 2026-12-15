@@ -66,8 +66,8 @@ export const projects: Project[] = [
       'An AI-first design-system foundation connecting Figma, tokens, components, and React.',
     productStatement:
       'AI-first design-system foundation connecting Figma variables, components, documentation, and React implementation.',
-    status: 'Live',
-    role: 'Personal project',
+    status: 'In use, improving',
+    role: 'Founder / Design Systems Designer',
     context: 'Figma ↔ tokens ↔ React',
     // Counts omitted from card. See case study for verified public scope.
     caseStudySlug: 'skrewww-design-system',
