@@ -43,7 +43,18 @@ export const wanderlyBlocks: CaseStudyBlock[] = [
     type: 'text',
     id: 'w-problem-p',
     content:
-      'Travel planning starts messy, a duration, a rough destination, a budget range, maybe just "somewhere warm." The design challenge on Wanderly was turning that open-ended intent into a product moment where guests could see comparable options and commit to one, without manually assembling flights, hotels, and activities as separate searches.',
+      'Travel planning starts messy: a duration, a rough destination, a budget range, maybe just "somewhere warm." The design challenge was turning that open-ended intent into a product moment where guests could see comparable options and commit to one, without manually assembling flights, hotels, and activities as separate searches.',
+  },
+
+  {
+    type: 'intent-tiers',
+    id: 'w-intent-tiers',
+    intent: ['a duration', 'a rough destination', 'a budget range', '"somewhere warm"'],
+    tiers: [
+      { label: 'Budget-Friendly', price: '€490' },
+      { label: 'Mid-Range', price: '€980', highlighted: true },
+      { label: 'Luxury', price: '€1,850' },
+    ],
   },
 
   // Planning journey
@@ -211,7 +222,7 @@ export const wanderlyBlocks: CaseStudyBlock[] = [
     type: 'heading',
     id: 'w-delivered',
     label: 'Delivered design',
-    content: 'What the design established',
+    content: 'What the design established.',
   },
   {
     type: 'features',
@@ -240,7 +251,7 @@ export const wanderlyBlocks: CaseStudyBlock[] = [
     type: 'heading',
     id: 'w-reflection',
     label: 'Reflection',
-    content: 'What the project demonstrates',
+    content: 'What the project demonstrates.',
   },
   {
     type: 'text',

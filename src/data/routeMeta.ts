@@ -62,7 +62,7 @@ const staticRoutes: RouteMeta[] = [
 
 const caseStudyRoutes: RouteMeta[] = caseStudies.map((cs) => ({
   path: cs.slug === 'wanderly-ai-travel-planner' ? '/work/wanderly' : `/case-studies/${cs.slug}`,
-  title: `${cs.title}: ${cs.subtitle} | Usman Zahid Farooqi`,
+  title: `${cs.title}: ${cs.seoTitle ?? cs.subtitle} | Usman Zahid Farooqi`,
   description: cs.description,
   ogType: 'article' as const,
   ogImage: absImage(cs.heroImage),

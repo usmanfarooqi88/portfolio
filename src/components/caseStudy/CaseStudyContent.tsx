@@ -13,6 +13,7 @@ import {
   type PipelineBlock,
   type CodeBlock,
   type StepsBlock,
+  type IntentTiersBlock,
 } from '../../data/caseStudyBlocks'
 
 interface CaseStudyContentProps {
@@ -301,6 +302,38 @@ function BlockCtaPair({ block }: { block: CtaPairBlock }) {
   )
 }
 
+function BlockIntentTiers({ block }: { block: IntentTiersBlock }) {
+  return (
+    <div className="cs-block-intent-tiers cs-measure-evidence" style={spacingStyle(block)}>
+      <div className="cs-intent-tiers__inner">
+        <div className="cs-intent-tiers__col cs-intent-tiers__col--intent">
+          <p className="cs-intent-tiers__label">OPEN-ENDED INTENT</p>
+          <ul className="cs-intent-tiers__chips" aria-label="Open-ended travel intent examples">
+            {block.intent.map((chip) => (
+              <li key={chip} className="cs-intent-tiers__chip">{chip}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="cs-intent-tiers__arrow" aria-hidden="true">→</div>
+        <div className="cs-intent-tiers__col cs-intent-tiers__col--tiers">
+          <p className="cs-intent-tiers__label">THREE COMPARABLE TIERS</p>
+          <ul className="cs-intent-tiers__tiers" aria-label="Three comparable package tiers">
+            {block.tiers.map((tier) => (
+              <li
+                key={tier.label}
+                className={`cs-intent-tiers__tier${tier.highlighted ? ' cs-intent-tiers__tier--highlighted' : ''}`}
+              >
+                <span className="cs-intent-tiers__tier-label">{tier.label}</span>
+                <span className="cs-intent-tiers__tier-price">{tier.price}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function renderBlock(block: CaseStudyBlock) {
   switch (block.type) {
     case 'heading': {
@@ -387,6 +420,8 @@ function renderBlock(block: CaseStudyBlock) {
       )
     case 'decision':
       return <BlockDecision key={block.id} block={block} />
+    case 'intent-tiers':
+      return <BlockIntentTiers key={block.id} block={block} />
     case 'callout':
       return <BlockCallout key={block.id} block={block} />
     case 'steps':

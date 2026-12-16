@@ -148,6 +148,14 @@ export type CodeBlock = BlockSpacing & {
   tone?: 'code' | 'terminal'
 }
 
+/** Wanderly-specific: open-ended intent chips → comparable tier cards. */
+export type IntentTiersBlock = BlockSpacing & {
+  type: 'intent-tiers'
+  id: string
+  intent: string[]
+  tiers: Array<{ label: string; price: string; highlighted?: boolean }>
+}
+
 export type CaseStudyBlock =
   | TextBlock
   | HeadingBlock
@@ -165,6 +173,7 @@ export type CaseStudyBlock =
   | PipelineBlock
   | CtaPairBlock
   | CodeBlock
+  | IntentTiersBlock
 
 const SPACER: Record<SpacerBlock['size'], string> = {
   sm: '1.25rem',

@@ -31,6 +31,12 @@ export interface CaseStudy {
   slug: string
   title: string
   subtitle: string
+  /**
+   * Optional SEO/og override for the page <title> and og:title.
+   * When set, routeMeta uses `${title}: ${seoTitle}` instead of `${title}: ${subtitle}`.
+   * Falls back to subtitle for all other case studies.
+   */
+  seoTitle?: string
   projectType: CaseStudyProjectType
   thumbnail: string
   heroImage: string
@@ -171,7 +177,8 @@ export const caseStudies: CaseStudy[] = [
     id: 'wanderly',
     slug: 'wanderly-ai-travel-planner',
     title: 'Wanderly',
-    subtitle: 'AI Travel Planner App',
+    subtitle: 'Turning conversational travel intent into a booking decision',
+    seoTitle: 'AI Travel Planner App',
     projectType: 'MOBILE APP',
     thumbnail: thumb('wanderly'),
     heroImage: '/images/case-studies/wanderly/screen-home.png',
