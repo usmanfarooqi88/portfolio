@@ -11,6 +11,7 @@ export type TextBlock = BlockSpacing & {
   id: string
   content: string
   size?: 'sm' | 'md' | 'lg'
+  className?: string
 }
 
 export type HeadingBlock = BlockSpacing & {
@@ -39,6 +40,12 @@ export type ImageBlock = BlockSpacing & {
   zoom?: boolean
   /** Extra CSS class(es) appended to the figure : used by per-case-study scoped CSS */
   className?: string
+  /** Intrinsic pixel width for the img element (prevents CLS) */
+  imgWidth?: number
+  /** Intrinsic pixel height for the img element (prevents CLS) */
+  imgHeight?: number
+  /** Loading strategy; defaults to lazy */
+  loading?: 'lazy' | 'eager'
 }
 
 export type ImageGridBlock = BlockSpacing & {
@@ -156,6 +163,43 @@ export type IntentTiersBlock = BlockSpacing & {
   tiers: Array<{ label: string; price: string; highlighted?: boolean }>
 }
 
+/** Brand colour palette swatches */
+export type ColorSwatchesBlock = BlockSpacing & {
+  type: 'color-swatches'
+  id: string
+  items: Array<{ name: string; hex: string }>
+}
+
+/** 4-up phone video grid with IntersectionObserver autoplay */
+export type VideosGridBlock = BlockSpacing & {
+  type: 'videos-grid'
+  id: string
+  items: Array<{ label: string; src: string; poster: string }>
+}
+
+/** Two-column before / after comparison */
+export type BeforeAfterBlock = BlockSpacing & {
+  type: 'before-after'
+  id: string
+  before: { label: string; items: string[] }
+  after: { label: string; items: string[] }
+}
+
+/** Navigation tab structure per role */
+export type TabsStructureBlock = BlockSpacing & {
+  type: 'tabs-structure'
+  id: string
+  note?: string
+  roles: Array<{ role: string; subtitle: string; tabs: string[] }>
+}
+
+/** Two-column role comparison (e.g. resident vs landlord home screen) */
+export type RoleCompareBlock = BlockSpacing & {
+  type: 'role-compare'
+  id: string
+  roles: Array<{ role: string; question: string; bullets: string[] }>
+}
+
 export type CaseStudyBlock =
   | TextBlock
   | HeadingBlock
@@ -174,6 +218,11 @@ export type CaseStudyBlock =
   | CtaPairBlock
   | CodeBlock
   | IntentTiersBlock
+  | ColorSwatchesBlock
+  | VideosGridBlock
+  | BeforeAfterBlock
+  | TabsStructureBlock
+  | RoleCompareBlock
 
 const SPACER: Record<SpacerBlock['size'], string> = {
   sm: '1.25rem',

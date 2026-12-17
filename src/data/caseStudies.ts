@@ -7,6 +7,7 @@ import { nhrBlocks } from './caseStudies/nhrBlocks'
 import { nozulHotelsWebsiteBlocks } from './caseStudies/nozulHotelsWebsiteBlocks'
 import { wanderlyBlocks } from './caseStudies/wanderlyBlocks'
 import { skrewwwBlocks } from './caseStudies/skrewwwBlocks'
+import { rakPropertiesBlocks } from './caseStudies/rakPropertiesBlocks'
 
 export type CaseStudyProjectType = 'MOBILE APP' | 'ANNUAL REPORT' | 'WEBSITE' | 'DESIGN SYSTEM'
 
@@ -31,11 +32,7 @@ export interface CaseStudy {
   slug: string
   title: string
   subtitle: string
-  /**
-   * Optional SEO/og override for the page <title> and og:title.
-   * When set, routeMeta uses `${title}: ${seoTitle}` instead of `${title}: ${subtitle}`.
-   * Falls back to subtitle for all other case studies.
-   */
+  /** Full page title override (without site suffix). Falls back to "${title}: ${subtitle}" when absent. */
   seoTitle?: string
   projectType: CaseStudyProjectType
   thumbnail: string
@@ -178,7 +175,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'wanderly-ai-travel-planner',
     title: 'Wanderly',
     subtitle: 'Turning conversational travel intent into a booking decision',
-    seoTitle: 'AI Travel Planner App',
+    seoTitle: 'Wanderly: AI Travel Planner App',
     projectType: 'MOBILE APP',
     thumbnail: thumb('wanderly'),
     heroImage: '/images/case-studies/wanderly/screen-home.png',
@@ -863,6 +860,92 @@ export const caseStudies: CaseStudy[] = [
       liveLabel: 'View Figma prototype ↗',
     },
     behanceUrl: 'https://www.figma.com/proto/B645e7Kn52Sbw0d1KCQVpe/',
+  },
+
+  // ── RAK Properties ───────────────────────────────────────────────────────
+  {
+    id: 'rak-properties',
+    slug: 'rak-properties',
+    title: 'RAK Properties',
+    subtitle: 'One app for guests, residents and landlords',
+    seoTitle: 'RAK Properties App Redesign: UI/UX Case Study',
+    projectType: 'MOBILE APP',
+    thumbnail: thumb('rak-properties'),
+    heroImage: '/images/case-studies/rak-properties/hero.webp',
+    category: ['PROPTECH', 'SELF-INITIATED'],
+    description:
+      'Redesign of the RAK Properties app: four connected journeys on a themed design system.',
+    blocks: rakPropertiesBlocks,
+    overview: {
+      description:
+        'A self-initiated redesign of the RAK Properties app. Four connected journeys built on a themed design system for guests, residents and landlords.',
+      keyPoints: [
+        'Complete audit of the existing Figma file',
+        'Themed design system using RAK brand colours and fonts',
+        '63 screens across four connected flows',
+        'One prototype with 207 linked screens',
+      ],
+    },
+    challenge: {
+      description:
+        'The existing file had 579 text layers with no style, four font families, and sign-in screens saved as flat images.',
+      painPoints: [
+        'No text styles or component library',
+        'Each flow on a separate Figma page with no connections',
+        'Main button colour did not match the logo terracotta',
+        'No shared design language across flows',
+      ],
+    },
+    solution: {
+      description:
+        'Re-themed an existing design system with RAK brand colours and fonts, then designed four complete flows from the ground up.',
+      approach: [
+        'Audited the existing file and identified all inconsistencies',
+        'Built a themed design system with RAK colours and fonts',
+        'Designed onboarding, guest, resident and landlord flows',
+        'Connected all 63 screens in a single prototype',
+      ],
+    },
+    highlights: {
+      features: [
+        {
+          name: 'Role-based navigation',
+          description:
+            'Five tabs per role, each showing only what that person needs to do.',
+        },
+        {
+          name: 'Dirham symbol component',
+          description:
+            'Every price uses the official Dirham glyph through a single reusable component.',
+        },
+        {
+          name: 'Calmer status badges',
+          description:
+            'Reduced size and weight applied globally through the design system.',
+        },
+        {
+          name: 'Reject with a reason',
+          description:
+            'Landlords pick a reason when rejecting a request so the tenant knows what happens next.',
+        },
+      ],
+    },
+    media: {
+      gallery: [
+        { type: 'video', src: '/videos/case-studies/rak-properties/onboarding.mp4' },
+        { type: 'video', src: '/videos/case-studies/rak-properties/guest.mp4' },
+        { type: 'video', src: '/videos/case-studies/rak-properties/resident.mp4' },
+        { type: 'video', src: '/videos/case-studies/rak-properties/landlord.mp4' },
+      ],
+    },
+    details: {
+      role: 'UI/UX Designer, complete app flows',
+      timeline: '3 weeks, from 1 Sep 2026',
+      tools: ['Figma'],
+      year: '2026',
+      status: 'Self-initiated concept',
+    },
+    behanceUrl: '',
   },
 ]
 

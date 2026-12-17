@@ -7,7 +7,7 @@ import { projects, type Project } from './projects'
 export const FEATURED_PRODUCT_IDS = [
   'skrewww',
   'happytenant-landlord',
-  'wanderly',
+  'rak-properties',
 ] as const
 
 /**
@@ -15,6 +15,7 @@ export const FEATURED_PRODUCT_IDS = [
  * Keep every project accessible; nothing is deleted.
  */
 export const MORE_WORK_IDS = [
+  'wanderly',
   'danat-behavior',
   'happytenant-tenant',
   'heard-app',

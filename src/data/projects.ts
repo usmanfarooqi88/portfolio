@@ -402,6 +402,20 @@ export const projects: Project[] = [
     image: projectImagePath('nozul-website'),
     featured: true,
   },
+
+  {
+    id: 'rak-properties',
+    title: 'RAK Properties: One App for Guests, Residents and Landlords',
+    displayTitle: 'RAK Properties',
+    category: 'PropTech App',
+    tags: ['Mobile App', 'PropTech', 'iOS', 'Design System'],
+    description:
+      'Redesign of the RAK Properties app: four connected journeys on a themed design system.',
+    context: 'Self-initiated · iOS app',
+    caseStudySlug: 'rak-properties',
+    image: projectImagePath('rak-properties'),
+    featured: true,
+  },
 ]
 
 export type ProjectLinkType = 'case-study' | 'figma' | 'external' | 'none'

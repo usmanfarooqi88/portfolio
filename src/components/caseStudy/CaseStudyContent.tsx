@@ -14,6 +14,11 @@ import {
   type CodeBlock,
   type StepsBlock,
   type IntentTiersBlock,
+  type ColorSwatchesBlock,
+  type VideosGridBlock,
+  type BeforeAfterBlock,
+  type TabsStructureBlock,
+  type RoleCompareBlock,
 } from '../../data/caseStudyBlocks'
 
 interface CaseStudyContentProps {
@@ -98,7 +103,14 @@ function BlockImage({ block }: { block: ImageBlock }) {
           disabled={!canZoom}
           aria-label={canZoom ? `View larger: ${alt}` : alt}
         >
-          <img src={block.src} alt={alt} loading="lazy" decoding="async" />
+          <img
+            src={block.src}
+            alt={alt}
+            loading={block.loading ?? 'lazy'}
+            decoding="async"
+            {...(block.imgWidth != null ? { width: block.imgWidth } : {})}
+            {...(block.imgHeight != null ? { height: block.imgHeight } : {})}
+          />
         </button>
         {block.caption && <figcaption className="cs-caption">{block.caption}</figcaption>}
       </figure>
@@ -365,7 +377,7 @@ function renderBlock(block: CaseStudyBlock) {
       return (
         <p
           key={block.id}
-          className={`cs-block-text cs-measure-narrative ${sizeClass}`}
+          className={`cs-block-text cs-measure-narrative ${sizeClass}${block.className ? ` ${block.className}` : ''}`}
           style={spacingStyle(block)}
         >
           {block.content}
@@ -480,9 +492,167 @@ function renderBlock(block: CaseStudyBlock) {
           aria-hidden="true"
         />
       )
+    case 'color-swatches':
+      return <BlockColorSwatches key={block.id} block={block} />
+    case 'videos-grid':
+      return <BlockVideosGrid key={block.id} block={block} />
+    case 'before-after':
+      return <BlockBeforeAfter key={block.id} block={block} />
+    case 'tabs-structure':
+      return <BlockTabsStructure key={block.id} block={block} />
+    case 'role-compare':
+      return <BlockRoleCompare key={block.id} block={block} />
     default:
       return null
   }
+}
+
+// ── Color Swatches ────────────────────────────────────────────────────────────
+function BlockColorSwatches({ block }: { block: ColorSwatchesBlock }) {
+  return (
+    <div className="cs-block-color-swatches" style={spacingStyle(block)}>
+      {block.items.map((swatch) => (
+        <div key={swatch.hex} className="cs-block-color-swatch">
+          <div
+            className="cs-block-color-swatch__chip"
+            style={{ background: swatch.hex }}
+            aria-label={`${swatch.name}: ${swatch.hex}`}
+          />
+          <span className="cs-block-color-swatch__name">{swatch.name}</span>
+          <span className="cs-block-color-swatch__hex">{swatch.hex}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// ── Videos Grid ───────────────────────────────────────────────────────────────
+function BlockVideosGrid({ block }: { block: VideosGridBlock }) {
+  return (
+    <div className="cs-block-videos-grid" style={spacingStyle(block)}>
+      {block.items.map((item) => (
+        <VideoPhone key={item.src} label={item.label} src={item.src} poster={item.poster} />
+      ))}
+    </div>
+  )
+}
+
+function VideoPhone({ label, src, poster }: { label: string; src: string; poster: string }) {
+  const [ref, setRef] = useState<HTMLVideoElement | null>(null)
+  const reducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  useEffect(() => {
+    if (!ref) return
+    if (reducedMotion) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          ref.play().catch(() => {/* autoplay blocked */})
+        } else {
+          ref.pause()
+        }
+      },
+      { threshold: 0.6 },
+    )
+
+    observer.observe(ref)
+    return () => observer.disconnect()
+  }, [ref, reducedMotion])
+
+  return (
+    <figure className="cs-block-video-phone">
+      <div className="cs-block-video-phone__frame">
+        <video
+          ref={setRef}
+          src={src}
+          poster={poster}
+          muted
+          loop
+          playsInline
+          preload="none"
+          controls={reducedMotion}
+          className="cs-block-video-phone__video"
+          aria-label={`${label} flow recording`}
+        />
+      </div>
+      <figcaption className="cs-block-video-phone__label">{label}</figcaption>
+    </figure>
+  )
+}
+
+// ── Before / After ────────────────────────────────────────────────────────────
+function BlockBeforeAfter({ block }: { block: BeforeAfterBlock }) {
+  return (
+    <div className="cs-block-before-after" style={spacingStyle(block)}>
+      <div className="cs-block-before-after__col cs-block-before-after__col--before">
+        <p className="cs-block-before-after__label">{block.before.label}</p>
+        <ul className="cs-block-before-after__list">
+          {block.before.items.map((item, i) => (
+            <li key={i}>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div className="cs-block-before-after__col cs-block-before-after__col--after">
+        <p className="cs-block-before-after__label">{block.after.label}</p>
+        <ul className="cs-block-before-after__list">
+          {block.after.items.map((item, i) => (
+            <li key={i}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+// ── Tabs Structure ────────────────────────────────────────────────────────────
+function BlockTabsStructure({ block }: { block: TabsStructureBlock }) {
+  return (
+    <div className="cs-block-tabs-structure" style={spacingStyle(block)}>
+      <div className="cs-block-tabs-structure__roles">
+        {block.roles.map((role) => (
+          <div key={role.role} className="cs-block-tabs-structure__role">
+            <p className="cs-block-tabs-structure__role-name">{role.role}</p>
+            <p className="cs-block-tabs-structure__role-subtitle">{role.subtitle}</p>
+            <ol className="cs-block-tabs-structure__tabs">
+              {role.tabs.map((tab, i) => (
+                <li key={tab} className="cs-block-tabs-structure__tab">
+                  <span className="cs-block-tabs-structure__tab-num">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span>{tab}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+      {block.note && (
+        <p className="cs-block-tabs-structure__note">{block.note}</p>
+      )}
+    </div>
+  )
+}
+
+// ── Role Compare ──────────────────────────────────────────────────────────────
+function BlockRoleCompare({ block }: { block: RoleCompareBlock }) {
+  return (
+    <div className="cs-block-role-compare" style={spacingStyle(block)}>
+      {block.roles.map((role) => (
+        <div key={role.role} className="cs-block-role-compare__col">
+          <p className="cs-block-role-compare__role">{role.role}</p>
+          <p className="cs-block-role-compare__question">{role.question}</p>
+          <ul className="cs-block-role-compare__bullets">
+            {role.bullets.map((bullet, i) => (
+              <li key={i}>{bullet}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )
 }
 
 export function CaseStudyContent({ caseStudy }: CaseStudyContentProps) {

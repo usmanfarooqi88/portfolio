@@ -1562,3 +1562,327 @@
 
 /* ─── Dark mode overrides ────────────────────────────────────────────── */
 
+
+/* ─── RAK Properties: Color Swatches ────────────────────────────────────── */
+
+.cs-block-color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.cs-block-color-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1 0 72px;
+  max-width: 100px;
+}
+
+.cs-block-color-swatch__chip {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1px solid rgba(0 0 0 / 0.08);
+  box-shadow: 0 1px 4px rgba(0 0 0 / 0.06);
+}
+
+.cs-block-color-swatch__name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--cs-text);
+  text-align: center;
+}
+
+.cs-block-color-swatch__hex {
+  font-size: 0.7rem;
+  color: var(--cs-muted);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* ─── RAK Properties: Videos Grid ───────────────────────────────────────── */
+
+.cs-block-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.cs-block-video-phone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.cs-block-video-phone__frame {
+  width: 100%;
+  aspect-ratio: 9 / 19;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 4px 24px rgba(0 0 0 / 0.14);
+}
+
+.cs-block-video-phone__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cs-block-video-phone__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-muted);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .cs-block-videos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .cs-block-videos-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cs-block-video-phone {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+  }
+}
+
+/* ─── RAK Properties: Before / After ────────────────────────────────────── */
+
+.cs-block-before-after {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.cs-block-before-after__col {
+  padding: 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--cs-border, rgba(0 0 0 / 0.08));
+}
+
+.cs-block-before-after__col--before {
+  background: rgba(0 0 0 / 0.03);
+}
+
+.cs-block-before-after__col--after {
+  background: rgba(var(--accent-rgb, 0 102 204) / 0.05);
+  border-color: rgba(var(--accent-rgb, 0 102 204) / 0.15);
+}
+
+.cs-block-before-after__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cs-muted);
+  margin: 0 0 0.75rem;
+}
+
+.cs-block-before-after__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cs-block-before-after__col--before .cs-block-before-after__list li::before {
+  content: '\2013\00a0';
+  color: var(--cs-muted);
+}
+
+.cs-block-before-after__col--after .cs-block-before-after__list li::before {
+  content: '\2713\00a0';
+  color: var(--accent, #0066cc);
+}
+
+.cs-block-before-after__list li {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--cs-text);
+}
+
+@media (max-width: 600px) {
+  .cs-block-before-after {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── RAK Properties: Tabs Structure ────────────────────────────────────── */
+
+.cs-block-tabs-structure {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.cs-block-tabs-structure__roles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.cs-block-tabs-structure__role {
+  padding: 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--cs-border, rgba(0 0 0 / 0.08));
+  background: var(--cs-surface, rgba(0 0 0 / 0.02));
+}
+
+.cs-block-tabs-structure__role-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--cs-text);
+  margin: 0 0 0.2rem;
+}
+
+.cs-block-tabs-structure__role-subtitle {
+  font-size: 0.75rem;
+  color: var(--cs-muted);
+  margin: 0 0 1rem;
+}
+
+.cs-block-tabs-structure__tabs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cs-block-tabs-structure__tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--cs-text);
+}
+
+.cs-block-tabs-structure__tab-num {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cs-muted);
+  min-width: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-block-tabs-structure__note {
+  margin: 1rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--cs-muted);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .cs-block-tabs-structure__roles {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── RAK Properties: Role Compare ──────────────────────────────────────── */
+
+.cs-block-role-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.cs-block-role-compare__col {
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--cs-border, rgba(0 0 0 / 0.08));
+  background: var(--cs-surface, rgba(0 0 0 / 0.02));
+}
+
+.cs-block-role-compare__role {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cs-muted);
+  margin: 0 0 0.5rem;
+}
+
+.cs-block-role-compare__question {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--cs-text);
+  margin: 0 0 1rem;
+}
+
+.cs-block-role-compare__bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cs-block-role-compare__bullets li {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--cs-text);
+  padding-left: 1rem;
+  position: relative;
+}
+
+.cs-block-role-compare__bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent, #0066cc);
+}
+
+@media (max-width: 600px) {
+  .cs-block-role-compare {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── RAK Properties: Disclaimer ────────────────────────────────────────── */
+
+.cs-block-disclaimer {
+  font-size: 0.75rem !important;
+  color: var(--cs-muted) !important;
+  opacity: 0.7;
+  font-style: italic;
+  text-align: center;
+}
