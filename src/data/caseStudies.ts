@@ -43,6 +43,8 @@ export interface CaseStudy {
   description: string
   /** Optional Behance-style modular stream. Falls back to legacy sections when omitted. */
   blocks?: CaseStudyBlock[]
+  /** Optional layout variant. 'skrewww' renders blocks in the Skrewww section-band shell. */
+  layout?: 'skrewww'
   overview: {
     description: string
     keyPoints: string[]
@@ -870,6 +872,7 @@ export const caseStudies: CaseStudy[] = [
     subtitle: 'One app for guests, residents and landlords',
     seoTitle: 'RAK Properties App Redesign: UI/UX Case Study',
     projectType: 'MOBILE APP',
+    layout: 'skrewww' as const,
     thumbnail: thumb('rak-properties'),
     heroImage: '/images/case-studies/rak-properties/hero.webp',
     category: ['PROPTECH', 'SELF-INITIATED'],

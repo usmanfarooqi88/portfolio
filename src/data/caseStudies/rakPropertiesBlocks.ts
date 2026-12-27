@@ -11,18 +11,6 @@ export const rakPropertiesBlocks: CaseStudyBlock[] = [
     ],
   },
 
-  {
-    type: 'image',
-    id: 'rak-hero-phones',
-    src: '/images/case-studies/rak-properties/hero.webp',
-    alt: 'RAK Properties app redesign — five screens: onboarding welcome, guest home, resident dashboard, landlord overview, and AI assistant',
-    width: 'full',
-    imgWidth: 1200,
-    imgHeight: 342,
-    loading: 'eager',
-    zoom: true,
-  },
-
   // ── 01 · THE STARTING POINT ───────────────────────────────────────────────
   {
     type: 'heading',
@@ -216,10 +204,13 @@ export const rakPropertiesBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'rak-04-components-board',
     src: '/images/case-studies/rak-properties/sec05-components.webp',
+    srcset:
+      '/images/case-studies/rak-properties/sec05-components-1200.webp 1200w, /images/case-studies/rak-properties/sec05-components-2400.webp 2400w, /images/case-studies/rak-properties/sec05-components.webp 4080w',
+    sizes: '(max-width: 767px) 100vw, (max-width: 1439px) 90vw, 1296px',
     alt: 'Component library for the RAK Properties app — project cards, filter chips, approval cards, unit cards, status badges, list rows, quick actions, and fact tiles',
     width: 'full',
-    imgWidth: 900,
-    imgHeight: 574,
+    imgWidth: 4080,
+    imgHeight: 2602,
     zoom: true,
   },
 
@@ -265,44 +256,27 @@ export const rakPropertiesBlocks: CaseStudyBlock[] = [
   },
 
   {
-    type: 'image',
-    id: 'rak-05-flow-onboarding',
-    src: '/images/case-studies/rak-properties/flow1-onboarding.webp',
-    alt: 'RAK Properties onboarding screen — welcome screen with Sign In and Explore as Guest',
-    width: 'inset',
-    imgWidth: 220,
-    imgHeight: 473,
-    zoom: true,
-  },
-  {
-    type: 'image',
-    id: 'rak-05-flow-guest',
-    src: '/images/case-studies/rak-properties/flow2-guest.webp',
-    alt: 'RAK Properties guest home — project browsing with featured listings and filter chips',
-    width: 'inset',
-    imgWidth: 220,
-    imgHeight: 473,
-    zoom: true,
-  },
-  {
-    type: 'image',
-    id: 'rak-05-flow-resident',
-    src: '/images/case-studies/rak-properties/flow3-resident.webp',
-    alt: 'RAK Properties resident dashboard — service charge balance, active requests, and community news',
-    width: 'inset',
-    imgWidth: 220,
-    imgHeight: 473,
-    zoom: true,
-  },
-  {
-    type: 'image',
-    id: 'rak-05-flow-landlord',
-    src: '/images/case-studies/rak-properties/flow4-landlord.webp',
-    alt: 'RAK Properties landlord overview — rent collected, unit occupancy, and pending approval requests',
-    width: 'inset',
-    imgWidth: 220,
-    imgHeight: 473,
-    zoom: true,
+    type: 'image-grid',
+    id: 'rak-05-flow-phones',
+    columns: 4,
+    images: [
+      {
+        src: '/images/case-studies/rak-properties/flow1-onboarding.webp',
+        alt: 'RAK Properties onboarding screen — welcome screen with Sign In and Explore as Guest',
+      },
+      {
+        src: '/images/case-studies/rak-properties/flow2-guest.webp',
+        alt: 'RAK Properties guest home — project browsing with featured listings and filter chips',
+      },
+      {
+        src: '/images/case-studies/rak-properties/flow3-resident.webp',
+        alt: 'RAK Properties resident dashboard — service charge balance, active requests, and community news',
+      },
+      {
+        src: '/images/case-studies/rak-properties/flow4-landlord.webp',
+        alt: 'RAK Properties landlord overview — rent collected, unit occupancy, and pending approval requests',
+      },
+    ],
   },
 
   // ── 06 · FLOWS IN MOTION ─────────────────────────────────────────────────

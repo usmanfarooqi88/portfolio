@@ -46,12 +46,16 @@ export type ImageBlock = BlockSpacing & {
   imgHeight?: number
   /** Loading strategy; defaults to lazy */
   loading?: 'lazy' | 'eager'
+  /** srcset string for responsive images, e.g. "/img-1200.webp 1200w, /img-2200.webp 2200w" */
+  srcset?: string
+  /** sizes attribute to accompany srcset */
+  sizes?: string
 }
 
 export type ImageGridBlock = BlockSpacing & {
   type: 'image-grid'
   id: string
-  columns?: 2 | 3
+  columns?: 2 | 3 | 4
   images: Array<{ src: string; alt?: string; caption?: string }>
 }
 

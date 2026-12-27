@@ -23,6 +23,8 @@ import {
 
 interface CaseStudyContentProps {
   caseStudy: CaseStudy
+  /** When provided, renders these blocks instead of the full caseStudy.blocks */
+  blocksOverride?: CaseStudyBlock[]
 }
 
 function spacingStyle(block: CaseStudyBlock): CSSProperties {
@@ -108,6 +110,8 @@ function BlockImage({ block }: { block: ImageBlock }) {
             alt={alt}
             loading={block.loading ?? 'lazy'}
             decoding="async"
+            {...(block.srcset != null ? { srcSet: block.srcset } : {})}
+            {...(block.sizes != null ? { sizes: block.sizes } : {})}
             {...(block.imgWidth != null ? { width: block.imgWidth } : {})}
             {...(block.imgHeight != null ? { height: block.imgHeight } : {})}
           />
@@ -655,8 +659,8 @@ function BlockRoleCompare({ block }: { block: RoleCompareBlock }) {
   )
 }
 
-export function CaseStudyContent({ caseStudy }: CaseStudyContentProps) {
-  const blocks = buildCaseStudyBlocks(caseStudy)
+export function CaseStudyContent({ caseStudy, blocksOverride }: CaseStudyContentProps) {
+  const blocks = blocksOverride ?? buildCaseStudyBlocks(caseStudy)
   const headingId = useId()
 
   const onKeyNav = useCallback((e: KeyboardEvent<HTMLElement>) => {

@@ -8,6 +8,7 @@ import { caseStudies, getCaseStudyBySlug } from '../data/caseStudies'
 import type { HeadingBlock } from '../data/caseStudyBlocks'
 import { getRouteMeta } from '../data/routeMeta'
 import { applyPageMeta, resetPageMeta } from '../utils/seo'
+import { CaseStudySkrewwwLayout } from './CaseStudySkrewwwLayout'
 
 /* ── Reading-progress bar at the very top ─────────────────── */
 function ReadingProgress() {
@@ -120,6 +121,11 @@ export function CaseStudyPage({ slugOverride }: { slugOverride?: string } = {}) 
         <Link to="/#work">← Back to portfolio</Link>
       </div>
     )
+  }
+
+  /* Delegate to Skrewww shell layout when configured */
+  if (caseStudy.layout === 'skrewww') {
+    return <CaseStudySkrewwwLayout caseStudy={caseStudy} />
   }
 
   const nextHref = nextCaseStudy.slug === 'wanderly-ai-travel-planner'

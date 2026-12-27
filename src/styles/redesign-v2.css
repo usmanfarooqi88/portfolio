@@ -1360,6 +1360,43 @@ body {
 
 /* .sk-hero__image kept for reference — replaced by .sk-hero__banner */
 
+/* ── Hero metadata (role / timeline) for blocks-based layout ── */
+.sk-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: 20px;
+}
+
+.sk-hero__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sk-hero__meta-item dt {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  opacity: 0.6;
+}
+
+.sk-hero__meta-item dd {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark-navy);
+  margin: 0;
+}
+
+/* ── Blocks stream inside sk-section: remove cs2-stream max-width ─ */
+.sk-page .sk-stream {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
 /* ── Stat tiles ───────────────────────────────────────── */
 .sk-stats {
   display: flex;

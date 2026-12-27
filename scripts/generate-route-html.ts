@@ -1,7 +1,7 @@
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { constants } from 'node:fs'
 import path from 'node:path'
-import { BASE_URL, DEFAULT_OG_IMAGE, routeMeta, type RouteMeta } from '../src/data/routeMeta.ts'
+import { BASE_URL, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, routeMeta, type RouteMeta } from '../src/data/routeMeta.ts'
 import { homepageStructuredData } from '../src/data/structuredData.ts'
 
 const projectRoot = process.cwd()
@@ -33,13 +33,13 @@ function metadataBlock(meta: RouteMeta) {
     `    <meta property="og:description" content="${escapeHtml(meta.description)}" />`,
     `    <meta property="og:url" content="${escapeHtml(canonical)}" />`,
     `    <meta property="og:image" content="${escapeHtml(meta.ogImage)}" />`,
-    '    <meta property="og:image:alt" content="Usman Zahid Farooqi — Senior Product Designer" />',
+    `    <meta property="og:image:alt" content="${escapeHtml(meta.ogImageAlt ?? DEFAULT_OG_IMAGE_ALT)}" />`,
     '    <meta property="og:locale" content="en_US" />',
     '    <meta name="twitter:card" content="summary_large_image" />',
     `    <meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
     `    <meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
     `    <meta name="twitter:image" content="${escapeHtml(meta.ogImage)}" />`,
-    '    <meta name="twitter:image:alt" content="Usman Zahid Farooqi — Senior Product Designer" />',
+    `    <meta name="twitter:image:alt" content="${escapeHtml(meta.ogImageAlt ?? DEFAULT_OG_IMAGE_ALT)}" />`,
   ]
 
   if (meta.ogImageDimensions) {

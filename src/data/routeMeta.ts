@@ -3,12 +3,15 @@ import { caseStudies } from './caseStudies'
 export const BASE_URL = 'https://www.usmanfarooqi.com'
 export const DEFAULT_OG_IMAGE = `${BASE_URL}/images/og-default.jpg`
 
+export const DEFAULT_OG_IMAGE_ALT = 'Usman Zahid Farooqi — Senior Product Designer'
+
 export interface RouteMeta {
   path: string
   title: string
   description: string
   ogType: 'website' | 'article'
   ogImage: string
+  ogImageAlt?: string
   ogImageDimensions?: {
     width: number
     height: number
@@ -60,13 +63,24 @@ const staticRoutes: RouteMeta[] = [
   },
 ]
 
-const caseStudyRoutes: RouteMeta[] = caseStudies.map((cs) => ({
-  path: cs.slug === 'wanderly-ai-travel-planner' ? '/work/wanderly' : `/case-studies/${cs.slug}`,
-  title: cs.seoTitle ? `${cs.seoTitle} | Usman Zahid Farooqi` : `${cs.title}: ${cs.subtitle} | Usman Zahid Farooqi`,
-  description: cs.description,
-  ogType: 'article' as const,
-  ogImage: absImage(cs.heroImage),
-}))
+const caseStudyRoutes: RouteMeta[] = caseStudies.map((cs) => {
+  const base: RouteMeta = {
+    path: cs.slug === 'wanderly-ai-travel-planner' ? '/work/wanderly' : `/case-studies/${cs.slug}`,
+    title: cs.seoTitle ? `${cs.seoTitle} | Usman Zahid Farooqi` : `${cs.title}: ${cs.subtitle} | Usman Zahid Farooqi`,
+    description: cs.description,
+    ogType: 'article' as const,
+    ogImage: absImage(cs.heroImage),
+  }
+  if (cs.slug === 'rak-properties') {
+    return {
+      ...base,
+      ogImage: `${BASE_URL}/images/case-studies/rak-properties/og.jpg`,
+      ogImageAlt: 'RAK Properties app redesign: phone screens for guests, residents and landlords',
+      ogImageDimensions: { width: 1200, height: 630 },
+    }
+  }
+  return base
+})
 
 const skrewwwTechnicalRoute: RouteMeta = {
   path: '/case-studies/skrewww-design-system/technical',

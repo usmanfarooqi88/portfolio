@@ -1,5 +1,5 @@
 import type { RouteMeta } from '../data/routeMeta'
-import { BASE_URL, DEFAULT_OG_IMAGE, homeRouteMeta } from '../data/routeMeta'
+import { BASE_URL, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, homeRouteMeta } from '../data/routeMeta'
 
 const SITE_NAME = 'Usman Zahid Farooqi'
 
@@ -29,7 +29,7 @@ function setCanonical(path: string) {
   el.setAttribute('href', `${BASE_URL}${path}`)
 }
 
-export function applyPageMeta({ title, description, path, ogImage, ogType, ogImageDimensions }: PageMeta) {
+export function applyPageMeta({ title, description, path, ogImage, ogImageAlt, ogType, ogImageDimensions }: PageMeta) {
   document.title = title
 
   setMeta('description', description)
@@ -44,6 +44,7 @@ export function applyPageMeta({ title, description, path, ogImage, ogType, ogIma
   setMeta('og:description', description, 'property')
   setMeta('og:url', `${BASE_URL}${path}`, 'property')
   setMeta('og:image', ogImage || DEFAULT_OG_IMAGE, 'property')
+  setMeta('og:image:alt', ogImageAlt ?? DEFAULT_OG_IMAGE_ALT, 'property')
   if (ogImageDimensions) {
     setMeta('og:image:width', String(ogImageDimensions.width), 'property')
     setMeta('og:image:height', String(ogImageDimensions.height), 'property')
@@ -57,6 +58,7 @@ export function applyPageMeta({ title, description, path, ogImage, ogType, ogIma
   setMeta('twitter:title', title)
   setMeta('twitter:description', description)
   setMeta('twitter:image', ogImage || DEFAULT_OG_IMAGE)
+  setMeta('twitter:image:alt', ogImageAlt ?? DEFAULT_OG_IMAGE_ALT)
 }
 
 export function resetPageMeta() {
