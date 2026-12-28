@@ -471,12 +471,17 @@ body {
   gap: 1.5rem;
   padding: 0 var(--grid-pad) 1.5rem;
   width: max-content;
-  align-items: flex-start;
+  align-items: stretch;
 }
 
 /* Each card column */
 .v2-carousel-item {
   flex: 0 0 clamp(300px, 34vw, 460px);
+}
+
+/* Cards share one height, so keep every link on the bottom edge */
+.v2-carousel-item .project-card-cta {
+  margin-top: auto;
 }
 
 /* ── Selected Work section (legacy grid : keep for /work page) ──── */
@@ -2226,12 +2231,6 @@ body {
   }
 }
 
-@media (min-width: 1200px) {
-  .v2-more-work-grid {
-    grid-template-columns: repeat(5, 1fr);
-  }
-}
-
 .v2-more-work-view-all {
   margin-top: 32px;
   text-align: center;
@@ -2260,4 +2259,63 @@ body {
 .v2-more-work-link:focus-visible {
   outline: 2px solid var(--primary-orange);
   outline-offset: 2px;
+}
+
+/* Vertical rhythm between consecutive content blocks in a section.
+   Phone videos sit side by side, so they are left out. */
+.sk-page .sk-stream article > * + *:not(.cs-block-spacer) {
+  margin-top: clamp(24px, 2.6vw, 40px);
+}
+
+.sk-page .sk-stream article > * + .cs-block-heading {
+  margin-top: clamp(40px, 4.5vw, 64px);
+}
+
+/* A sub-heading sits closer to the content it introduces */
+.sk-page .sk-stream article > .cs-block-heading + * {
+  margin-top: 20px;
+}
+
+.sk-page .sk-stream .cs-block-color-swatches {
+  padding-block: 0;
+}
+
+/* RAK flow videos are rendered on white, so the section matches them */
+.sk-page[data-cs="rak-properties"] #rak-06-heading {
+  background: #fff;
+}
+
+.sk-page[data-cs="rak-properties"] #rak-06-heading .cs-block-video-phone__frame {
+  background: #fff;
+  box-shadow: none;
+}
+
+/* The components sheet has a transparent background: no plate behind it */
+.sk-page[data-cs="rak-properties"] .cs-block-image img[src*="sec05-components"] {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Same content width for every block, and no extra space after the last one */
+.sk-page .sk-stream .cs-block-before-after,
+.sk-page .sk-stream .cs-block-role-compare,
+.sk-page .sk-stream .cs-block-tabs-structure {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-block: 0;
+}
+
+.sk-page .sk-stream article > :last-child {
+  margin-bottom: 0;
+}
+
+/* RAK typefaces sit side by side, like the rules grid below them */
+@media (min-width: 768px) {
+  .sk-page[data-cs="rak-properties"] #rak-03-heading article > .cs-block-color-swatches + .cs-block-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
 }
