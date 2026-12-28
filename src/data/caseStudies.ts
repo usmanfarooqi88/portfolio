@@ -37,6 +37,12 @@ export interface CaseStudy {
   projectType: CaseStudyProjectType
   thumbnail: string
   heroImage: string
+  /** Set false to hide the hero block until a proper banner exists. Default true. */
+  showHero?: boolean
+  /** Alt text and intrinsic size of heroImage */
+  heroAlt?: string
+  heroWidth?: number
+  heroHeight?: number
   /** Optional WebM for hero autoplay. Absent = static image hero. Poster is heroImage. */
   heroVideo?: string
   category: string[]
@@ -182,7 +188,10 @@ export const caseStudies: CaseStudy[] = [
     seoTitle: 'Wanderly: AI Travel Planner App',
     projectType: 'MOBILE APP',
     thumbnail: thumb('wanderly'),
-    heroImage: '/images/case-studies/wanderly/screen-home.png',
+    heroImage: '/images/case-studies/wanderly/hero.webp',
+    heroAlt: 'Wanderly home screen on a phone against a dark background, with an AI greeting and trip planning prompts',
+    heroWidth: 3776,
+    heroHeight: 1076,
     category: ['Product Design', 'AI', 'Mobile', 'Travel', 'Conversational UI'],
     description:
       'An AI-assisted travel experience that turns conversational intent into structured trip packages and a unified path to booking.',
@@ -279,6 +288,7 @@ export const caseStudies: CaseStudy[] = [
     projectType: 'MOBILE APP',
     thumbnail: thumb('heard-app'),
     heroImage: '/images/case-studies/heard/hero.webp',
+    showHero: false,
     heroVideo: '/images/projects/Heard_app_ordering.webm',
     category: ['Product Design', 'Restaurant Tech', 'Mobile', 'iOS', 'Android'],
     description:
@@ -379,6 +389,7 @@ export const caseStudies: CaseStudy[] = [
     projectType: 'MOBILE APP',
     thumbnail: thumb('happytenant-tenant'),
     heroImage: '/images/case-studies/happytenant-tenant/hero.webp',
+    showHero: false,
     heroVideo: '/images/projects/HappyTenant_residential_lifestyle.webm',
     category: ['Product Design', 'PropTech', 'Mobile', 'SaaS'],
     description:
@@ -580,6 +591,7 @@ export const caseStudies: CaseStudy[] = [
     projectType: 'MOBILE APP',
     thumbnail: thumb('danat-behavior'),
     heroImage: '/images/case-studies/danat-behaviors/hero.webp',
+    showHero: false,
     heroVideo: '/images/projects/danat.webm',
     category: ['Product Design', 'HealthTech', 'Mobile', 'Gamification'],
     description:
@@ -680,6 +692,7 @@ export const caseStudies: CaseStudy[] = [
     projectType: 'MOBILE APP',
     thumbnail: thumb('nhr-hotels'),
     heroImage: '/images/case-studies/nhr/hero.webp',
+    showHero: false,
     category: ['Product Design', 'Hospitality', 'Mobile', 'Consumer'],
     description:
       'A hospitality guest experience that makes dining discovery and booking feel as primary as the stay, organizing restaurants, events, and reservations into one mobile product.',
@@ -776,6 +789,7 @@ export const caseStudies: CaseStudy[] = [
     projectType: 'WEBSITE',
     thumbnail: thumb('nozul-website'),
     heroImage: '/images/case-studies/nozul-hotels-website/hero.webp',
+    showHero: false,
     heroVideo: '/images/projects/Nozul_hotel.webm',
     category: ['Product Design', 'Hospitality', 'Website', 'Consumer'],
     description:
@@ -881,6 +895,9 @@ export const caseStudies: CaseStudy[] = [
     ],
     thumbnail: thumb('rak-properties'),
     heroImage: '/images/case-studies/rak-properties/hero.webp',
+    heroAlt: 'Three RAK Properties app screens for guests, residents and landlords, shown on phones in a warm architectural interior',
+    heroWidth: 3776,
+    heroHeight: 1076,
     category: ['PROPTECH', 'SELF-INITIATED'],
     description:
       'Redesign of the RAK Properties app: four connected journeys on a themed design system.',

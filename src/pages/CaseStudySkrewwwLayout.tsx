@@ -143,7 +143,9 @@ export function CaseStudySkrewwwLayout({ caseStudy }: CaseStudySkrewwwLayoutProp
           <div className="sk-hero__banner">
             <img
               src={caseStudy.heroImage}
-              alt={`${caseStudy.title} hero`}
+              alt={caseStudy.heroAlt ?? `${caseStudy.title} hero`}
+              width={caseStudy.heroWidth}
+              height={caseStudy.heroHeight}
               className="sk-hero__img"
               loading="eager"
               decoding="async"

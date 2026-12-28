@@ -49,16 +49,20 @@ export function CaseStudyHero({ caseStudy }: CaseStudyHeroProps) {
       </div>
 
       {/* Hero image : tight below header */}
-      <div className="cs2-header__image-wrap">
-        <img
-          src={caseStudy.heroImage}
-          alt={`${caseStudy.title} : hero`}
-          className="cs2-header__image"
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-        />
-      </div>
+      {caseStudy.showHero !== false && (
+        <div className="cs2-header__image-wrap">
+          <img
+            src={caseStudy.heroImage}
+            alt={caseStudy.heroAlt ?? `${caseStudy.title} : hero`}
+            width={caseStudy.heroWidth}
+            height={caseStudy.heroHeight}
+            className="cs2-header__image"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
+        </div>
+      )}
     </header>
   )
 }
