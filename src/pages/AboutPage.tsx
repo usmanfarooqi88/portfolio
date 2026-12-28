@@ -67,7 +67,7 @@ export function AboutPage() {
               style={{ fontSize: 'clamp(2.4rem, 5vw, 5.5rem)' }}
             >
               Designing with<br />
-              <span className="text-[var(--text-coral)]">curiosity</span> for 7+ years.
+              <span className="text-[var(--text-coral)]">curiosity</span>.
             </h1>
           </FadeIn>
           <FadeIn delay={0.1}>
@@ -77,7 +77,7 @@ export function AboutPage() {
               wasn't accidental. Each step added a layer to how I think about products.
             </p>
             <p className="text-[17px] text-[var(--muted-text)] leading-[1.75] mb-5 max-w-[620px]">
-              7+ years working across SaaS platforms, restaurant technology, PropTech,
+              I have worked across SaaS platforms, restaurant technology, PropTech,
               enterprise dashboards, and AI-powered applications, from early concepts
               to production-ready specs.
             </p>

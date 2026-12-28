@@ -1,9 +1,9 @@
 /**
  * StatementSection : word-level mask reveal
  *
- * Text: "7+ years designing SaaS, PropTech and AI products, building
- *        design systems, and making interfaces work in English and Arabic
- *        (RTL)."
+ * Text: "Experienced product designer for SaaS, PropTech and AI products,
+ *        building design systems, and making interfaces work in English
+ *        and Arabic (RTL)."
  *
  * Mechanic: each word is wrapped in an overflow:hidden container;
  * the inner span starts at translateY(100px) and scrubs to 0 via
@@ -15,7 +15,7 @@
 import { useEffect, useRef } from 'react'
 
 const TEXT =
-  '7+ years designing SaaS, PropTech and AI products, building design systems, and making interfaces work in English and Arabic (RTL).'
+  'Experienced product designer for SaaS, PropTech and AI products, building design systems, and making interfaces work in English and Arabic (RTL).'
 
 function splitWords(text: string) {
   // Split on regular whitespace only — U+00A0 (NBSP) keeps adjacent tokens together.
