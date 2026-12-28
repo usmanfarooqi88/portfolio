@@ -129,6 +129,12 @@ export function CaseStudySkrewwwLayout({ caseStudy }: CaseStudySkrewwwLayoutProp
                     <dd>{timeline}</dd>
                   </div>
                 )}
+                {caseStudy.heroFacts?.map((fact) => (
+                  <div key={fact.label} className="sk-hero__meta-item">
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
               </dl>
             )}
           </div>

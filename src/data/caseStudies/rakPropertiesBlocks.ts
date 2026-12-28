@@ -1,16 +1,6 @@
 import type { CaseStudyBlock } from '../caseStudyBlocks'
 
 export const rakPropertiesBlocks: CaseStudyBlock[] = [
-  // ── Scope + Platform (supplement to hero Role + Timeline) ─────────────────
-  {
-    type: 'metrics',
-    id: 'rak-meta',
-    items: [
-      { metric: 'Scope', value: '4 flows, 63 screens' },
-      { metric: 'Platform', value: 'iOS app' },
-    ],
-  },
-
   // ── 01 · THE STARTING POINT ───────────────────────────────────────────────
   {
     type: 'heading',
@@ -123,6 +113,7 @@ export const rakPropertiesBlocks: CaseStudyBlock[] = [
   {
     type: 'features',
     id: 'rak-03-rules',
+    columns: 2,
     items: [
       {
         name: 'Dirham symbol, never AED',
@@ -164,6 +155,7 @@ export const rakPropertiesBlocks: CaseStudyBlock[] = [
   {
     type: 'features',
     id: 'rak-04-components',
+    columns: 2,
     items: [
       {
         name: 'Project card',

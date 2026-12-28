@@ -103,6 +103,7 @@ export type MetricsBlock = BlockSpacing & {
 export type FeaturesBlock = BlockSpacing & {
   type: 'features'
   id: string
+  columns?: 2
   items: Array<{ name: string; description: string }>
 }
 

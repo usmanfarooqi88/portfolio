@@ -405,7 +405,7 @@ function renderBlock(block: CaseStudyBlock) {
       return (
         <div
           key={block.id}
-          className="cs-block-features cs-measure-narrative"
+          className={`cs-block-features cs-measure-narrative${block.columns === 2 ? ' cs-block-features--two' : ''}`}
           style={spacingStyle(block)}
         >
           {block.items.map((feature) => (
@@ -685,12 +685,15 @@ export function CaseStudyContent({ caseStudy, blocksOverride }: CaseStudyContent
   return (
     <article
       className="case-study-main"
-      aria-labelledby={headingId}
+      aria-labelledby={blocksOverride ? undefined : headingId}
       onKeyDown={onKeyNav}
     >
-      <h2 id={headingId} className="sr-only">
-        {caseStudy.title} case study
-      </h2>
+      {/* Skipped for per-section rendering, which has its own visible h2 */}
+      {!blocksOverride && (
+        <h2 id={headingId} className="sr-only">
+          {caseStudy.title} case study
+        </h2>
+      )}
       {blocks.map((block) => renderBlock(block))}
     </article>
   )

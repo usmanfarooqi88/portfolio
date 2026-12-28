@@ -45,6 +45,8 @@ export interface CaseStudy {
   blocks?: CaseStudyBlock[]
   /** Optional layout variant. 'skrewww' renders blocks in the Skrewww section-band shell. */
   layout?: 'skrewww'
+  /** Extra label/value pairs shown in the hero meta row after Role and Timeline. */
+  heroFacts?: Array<{ label: string; value: string }>
   overview: {
     description: string
     keyPoints: string[]
@@ -873,6 +875,10 @@ export const caseStudies: CaseStudy[] = [
     seoTitle: 'RAK Properties App Redesign: UI/UX Case Study',
     projectType: 'MOBILE APP',
     layout: 'skrewww' as const,
+    heroFacts: [
+      { label: 'Scope', value: '4 flows, 63 screens' },
+      { label: 'Platform', value: 'iOS app' },
+    ],
     thumbnail: thumb('rak-properties'),
     heroImage: '/images/case-studies/rak-properties/hero.webp',
     category: ['PROPTECH', 'SELF-INITIATED'],

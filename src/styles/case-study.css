@@ -407,6 +407,13 @@
   margin-bottom: var(--cs-block-gap);
 }
 
+@media (min-width: 640px) {
+  .cs-block-features--two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .cs-block-metrics {
   display: flex;
   flex-direction: column;
