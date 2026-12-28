@@ -65,6 +65,16 @@ export function FigmaPrototypeModal({ project, onClose }: FigmaPrototypeModalPro
                 <span className="figma-modal-category">{project.category}</span>
               </div>
               <div className="figma-modal-header-actions">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="figma-modal-open-link"
+                  >
+                    View live <span aria-hidden>↗</span>
+                  </a>
+                )}
                 {openUrl && linkType === 'figma' && (
                   <a
                     href={openUrl}

@@ -27,6 +27,8 @@ export interface Project {
   embedUrl?: string
   figmaUrl?: string
   externalUrl?: string
+  /** Public live site, shown as "View live" beside the prototype link */
+  liveUrl?: string
   image: string
   /** Set when the thumbnail ratio differs from the 808:632 card. */
   imageFit?: 'cover'
@@ -190,8 +192,9 @@ export const projects: Project[] = [
   },
   {
     id: 'riyad-2021',
+    liveUrl: 'https://riyadbank.com/web/riyad-bank-annual-report/year-in-review',
     title: 'Riyad Bank Annual Report 2021',
-    category: 'FinTech',
+    category: 'Banking',
     tags: ['Editorial'],
     description:
       'An interactive digital annual report experience for a leading Gulf banking brand.',
@@ -203,14 +206,15 @@ export const projects: Project[] = [
   },
   {
     id: 'riyad-2022',
+    liveUrl: 'https://www.riyadbank.com/web/2022-riyad/overview',
     title: 'Riyad Bank Annual Report 2022',
-    category: 'FinTech',
+    category: 'Banking',
     tags: ['Editorial'],
     description: 'Digital annual report focused on readability and investor communication.',
     role: 'Art Director & Designer',
     context: 'LAVA Brands',
     embedUrl:
-      'https://embed.figma.com/proto/CWhpNcRBRIcgu0CDB7nDp6/Riyad-Bank?node-id=1595-5186&viewport=172%2C281%2C0.08&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1503%3A216&page-id=1503%3A215&embed-host=share',
+      'https://embed.figma.com/proto/CWhpNcRBRIcgu0CDB7nDp6/Riyad-Bank?node-id=1595-5186&viewport=172%2C281%2C0.08&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1503%3A216&page-id=1503%3A215&embed-host=share',
     figmaUrl: 'https://www.figma.com/proto/CWhpNcRBRIcgu0CDB7nDp6/',
     image: projectImagePath('riyad-2022'),
     featured: false,
@@ -224,7 +228,7 @@ export const projects: Project[] = [
     role: 'Art Director & Designer',
     context: 'LAVA Brands',
     embedUrl:
-      'https://embed.figma.com/proto/DHaU8topnd2ibAvQZEisUB/Mobily?node-id=74-216&viewport=107%2C199%2C0.03&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A2&page-id=0%3A1&embed-host=share',
+      'https://embed.figma.com/proto/DHaU8topnd2ibAvQZEisUB/Mobily?node-id=74-216&viewport=107%2C199%2C0.03&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A2&page-id=0%3A1&embed-host=share',
     figmaUrl: 'https://www.figma.com/proto/DHaU8topnd2ibAvQZEisUB/',
     image: projectImagePath('mobily-2023'),
     featured: false,
@@ -238,7 +242,7 @@ export const projects: Project[] = [
     role: 'Art Director & Designer',
     context: 'LAVA Brands',
     embedUrl:
-      'https://embed.figma.com/proto/DHaU8topnd2ibAvQZEisUB/Mobily?node-id=572-70&viewport=739%2C219%2C0.05&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=566%3A19&show-proto-sidebar=1&page-id=535%3A164&embed-host=share',
+      'https://embed.figma.com/proto/DHaU8topnd2ibAvQZEisUB/Mobily?node-id=572-70&viewport=739%2C219%2C0.05&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=566%3A19&show-proto-sidebar=1&page-id=535%3A164&embed-host=share',
     figmaUrl: 'https://www.figma.com/proto/DHaU8topnd2ibAvQZEisUB/',
     image: projectImagePath('mobily-2024'),
     featured: false,
@@ -252,7 +256,7 @@ export const projects: Project[] = [
     role: 'Art Director & Designer',
     context: 'LAVA Brands',
     embedUrl:
-      'https://embed.figma.com/proto/tN1NuA0EtrkA2aygRzZpCH/Almarai-Report?node-id=237-2538&viewport=406%2C542%2C0.05&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=74%3A667&page-id=0%3A1&embed-host=share',
+      'https://embed.figma.com/proto/tN1NuA0EtrkA2aygRzZpCH/Almarai-Report?node-id=237-2538&viewport=406%2C542%2C0.05&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=74%3A667&page-id=0%3A1&embed-host=share',
     figmaUrl: 'https://www.figma.com/proto/tN1NuA0EtrkA2aygRzZpCH/',
     image: projectImagePath('almarai-2021'),
     featured: false,
@@ -266,7 +270,7 @@ export const projects: Project[] = [
     role: 'Art Director & Designer',
     context: 'LAVA Brands',
     embedUrl:
-      'https://embed.figma.com/proto/tN1NuA0EtrkA2aygRzZpCH/Almarai-Report?node-id=1727-762&viewport=15%2C75%2C0.04&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1727%3A1375&page-id=1727%3A761&embed-host=share',
+      'https://embed.figma.com/proto/tN1NuA0EtrkA2aygRzZpCH/Almarai-Report?node-id=1727-762&viewport=15%2C75%2C0.04&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1727%3A1375&page-id=1727%3A761&embed-host=share',
     figmaUrl: 'https://www.figma.com/proto/tN1NuA0EtrkA2aygRzZpCH/',
     image: projectImagePath('almarai-2023'),
     featured: false,
@@ -280,13 +284,14 @@ export const projects: Project[] = [
     role: 'Art Director & Designer',
     context: 'LAVA Brands',
     embedUrl:
-      'https://embed.figma.com/proto/tN1NuA0EtrkA2aygRzZpCH/Almarai-Report?node-id=2295-594&viewport=533%2C248%2C0.02&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=2295%3A370&show-proto-sidebar=1&page-id=2221%3A1968&embed-host=share',
+      'https://embed.figma.com/proto/tN1NuA0EtrkA2aygRzZpCH/Almarai-Report?node-id=2295-594&viewport=533%2C248%2C0.02&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=2295%3A370&show-proto-sidebar=1&page-id=2221%3A1968&embed-host=share',
     figmaUrl: 'https://www.figma.com/proto/tN1NuA0EtrkA2aygRzZpCH/',
     image: projectImagePath('almarai-2024'),
     featured: false,
   },
   {
     id: 'stc-2023',
+    liveUrl: 'https://www.stc.com.sa/content/dam/stc/stc-annual-report-2023',
     title: 'STC Annual Report 2023',
     category: 'Telecom',
     tags: ['Editorial'],
@@ -294,7 +299,7 @@ export const projects: Project[] = [
     role: 'Art Director & Designer',
     context: 'LAVA Brands',
     embedUrl:
-      'https://embed.figma.com/proto/RBgP1V64BOFgA9WPOR2qTZ/STC?node-id=22-583&viewport=44%2C321%2C0.03&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=0%3A3&page-id=0%3A1&embed-host=share',
+      'https://embed.figma.com/proto/RBgP1V64BOFgA9WPOR2qTZ/STC?node-id=22-583&viewport=44%2C321%2C0.03&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=0%3A3&page-id=0%3A1&embed-host=share',
     figmaUrl: 'https://www.figma.com/proto/RBgP1V64BOFgA9WPOR2qTZ/',
     image: projectImagePath('stc-2023'),
     featured: false,
@@ -308,7 +313,7 @@ export const projects: Project[] = [
     role: 'Art Director & Designer',
     context: 'LAVA Brands',
     embedUrl:
-      'https://embed.figma.com/proto/RBgP1V64BOFgA9WPOR2qTZ/STC?node-id=723-67&viewport=134%2C108%2C0.03&scaling=min-zoom&content-scaling=fixed&page-id=699%3A604&embed-host=share',
+      'https://embed.figma.com/proto/RBgP1V64BOFgA9WPOR2qTZ/STC?node-id=723-67&viewport=134%2C108%2C0.03&scaling=scale-down-width&content-scaling=fixed&page-id=699%3A604&embed-host=share',
     figmaUrl: 'https://www.figma.com/proto/RBgP1V64BOFgA9WPOR2qTZ/',
     image: projectImagePath('stc-2024'),
     featured: false,
@@ -322,7 +327,7 @@ export const projects: Project[] = [
     role: 'Art Director & Designer',
     context: 'LAVA Brands',
     embedUrl:
-      'https://embed.figma.com/proto/jIKBAK1We4Y9aABoLS6ZiE/Savola?node-id=107-200&p=f&viewport=-152%2C56%2C0.04&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=107%3A166&page-id=0%3A1&embed-host=share',
+      'https://embed.figma.com/proto/jIKBAK1We4Y9aABoLS6ZiE/Savola?node-id=107-200&p=f&viewport=-152%2C56%2C0.04&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=107%3A166&page-id=0%3A1&embed-host=share',
     figmaUrl: 'https://www.figma.com/proto/jIKBAK1We4Y9aABoLS6ZiE/',
     image: projectImagePath('savola-2024'),
     featured: false,
@@ -336,21 +341,22 @@ export const projects: Project[] = [
     role: 'Art Director & Designer',
     context: 'LAVA Brands',
     embedUrl:
-      'https://embed.figma.com/proto/PgoYX6KjmkfNTd2J834Z3x/Etisalat?node-id=549-1418&viewport=73%2C215%2C0.04&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=549%3A1397&page-id=549%3A1387&embed-host=share',
+      'https://embed.figma.com/proto/PgoYX6KjmkfNTd2J834Z3x/Etisalat?node-id=549-1418&viewport=73%2C215%2C0.04&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=549%3A1397&page-id=549%3A1387&embed-host=share',
     figmaUrl: 'https://www.figma.com/proto/PgoYX6KjmkfNTd2J834Z3x/',
     image: projectImagePath('etisalat-2023'),
     featured: false,
   },
   {
     id: 'sabb-2024',
+    liveUrl: 'https://www.sab.com/microsite/annualreport2024/',
     title: 'SABB Annual Report 2024',
-    category: 'FinTech',
+    category: 'Banking',
     tags: ['Editorial'],
     description: 'Saudi British Bank annual report with clean layout and financial storytelling.',
     role: 'Art Director & Designer',
     context: 'LAVA Brands',
     embedUrl:
-      'https://embed.figma.com/proto/BlY8NtFiLCdjiIikJVZidS/SABB-Annual-Report?node-id=2213-5&viewport=229%2C37%2C0.04&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=2213%3A3&page-id=2202%3A86&embed-host=share',
+      'https://embed.figma.com/proto/BlY8NtFiLCdjiIikJVZidS/SABB-Annual-Report?node-id=2213-5&viewport=229%2C37%2C0.04&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=2213%3A3&page-id=2202%3A86&embed-host=share',
     figmaUrl: 'https://www.figma.com/proto/BlY8NtFiLCdjiIikJVZidS/',
     image: projectImagePath('sabb-2024'),
     featured: false,

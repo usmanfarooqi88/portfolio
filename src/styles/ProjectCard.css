@@ -64,6 +64,19 @@ a.project-card-cta:hover {
   color: var(--deep-orange);
 }
 
+.project-card-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: 16px;
+}
+
+/* Only where the single CTA is pinned to the bottom too */
+.v2-carousel-item .project-card-cta-row,
+.evidence-card .project-card-cta-row {
+  margin-top: auto;
+}
+
 .project-card-cta--disabled {
   color: var(--medium-gray);
   cursor: not-allowed;

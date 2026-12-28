@@ -173,7 +173,31 @@ function useCardActions(project: Project, onOpenPrototype?: (project: Project) =
   return { linkType, caseStudyHref, handlePrototypeClick, ctaLabel, CtaIcon }
 }
 
-function CardCta({
+/** Adds "View live" beside the card CTA; cards without liveUrl are unchanged */
+function CardCta(props: {
+  project: Project
+  className?: string
+  onOpenPrototype?: (project: Project) => void
+}) {
+  const { liveUrl } = props.project
+  if (!liveUrl) return <PrimaryCta {...props} />
+
+  return (
+    <div className="project-card-cta-row">
+      <PrimaryCta {...props} />
+      <a
+        href={liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`project-card-cta cta-arrow project-card-cta--external ${props.className ?? ''}`}
+      >
+        View live <span aria-hidden>↗</span>
+      </a>
+    </div>
+  )
+}
+
+function PrimaryCta({
   project,
   className = '',
   onOpenPrototype,
