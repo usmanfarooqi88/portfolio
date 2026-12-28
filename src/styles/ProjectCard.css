@@ -256,3 +256,7 @@ video.project-image--video {
     background-position: -100% 0;
   }
 }
+
+.project-image--cover {
+  object-fit: cover;
+}

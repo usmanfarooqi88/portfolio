@@ -125,7 +125,7 @@ function ProjectCardThumbnail({
         role="presentation"
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
-        className={`project-image ${loading ? 'opacity-0' : 'opacity-100'} ${videoSrc && videoReady && isHovered ? 'project-image--under-video' : ''}`}
+        className={`project-image ${project.imageFit === 'cover' ? 'project-image--cover' : ''} ${loading ? 'opacity-0' : 'opacity-100'} ${videoSrc && videoReady && isHovered ? 'project-image--under-video' : ''}`}
         onError={handleImageError}
       />
       {/* Video : rendered lazily, plays only on hover */}

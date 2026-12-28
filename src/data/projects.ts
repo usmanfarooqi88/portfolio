@@ -26,6 +26,8 @@ export interface Project {
   figmaUrl?: string
   externalUrl?: string
   image: string
+  /** Set when the thumbnail ratio differs from the 808:632 card. */
+  imageFit?: 'cover'
   /** Optional looping WebM thumbnail for project cards (muted, autoplay). Poster/fallback remains `image`. */
   video?: string
   /** @deprecated Prefer FEATURED_PRODUCT_IDS. Kept for filter compatibility. */
@@ -89,7 +91,8 @@ export const projects: Project[] = [
     context: 'Freelance · Mobile · 20-day design case',
     caseStudyHref: '/work/wanderly',
     externalUrl: 'https://www.behance.net/gallery/243279399/Wanderly-AI-Travel-Planner-App-UXUI',
-    image: projectImagePath('wanderly'),
+    image: '/images/projects/cover-wanderly.webp',
+    imageFit: 'cover',
     featured: true,
   },
   {
