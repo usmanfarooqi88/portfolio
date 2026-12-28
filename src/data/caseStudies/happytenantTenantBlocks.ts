@@ -65,6 +65,7 @@ export const happytenantTenantBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'ht-home-visual',
     src: '/images/case-studies/happytenant-tenant/_presentation/home.webp',
+    className: 'cs-figure-phone',
     alt: 'HappyTenant Tenant Home screen showing lease status, upcoming rent, balance, My Unit, Payments, My Bookings, Broadcasts and secondary services',
     caption:
       'Tenant Home: lease countdown and financial status above the fold → My Unit / Payments / Bookings as primary actions → Broadcasts, Guest Access, Events, Promotions as secondary reach.',
@@ -177,6 +178,7 @@ export const happytenantTenantBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'ht-bookings-flow',
     src: '/images/case-studies/happytenant-tenant/_presentation/bookings-flow.webp',
+    className: 'cs-figure-mid',
     alt: 'Available Spaces list with activity photos and availability status, and Booking Details showing reserver name, phone, email, booking date, time, space name and contact',
     caption:
       'Available Spaces → Booking Details. Entry and confirmation in the same service model, carrying forward name, date, time, and space information.',
@@ -201,6 +203,7 @@ export const happytenantTenantBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'ht-supporting-visual',
     src: '/images/case-studies/happytenant-tenant/_presentation/supporting.webp',
+    className: 'cs-figure-mid',
     alt: 'Supporting screens: My Unit lease details with status tags, Documents with expiry dates, Visitors empty state, Visitors list, Broadcast list, Events empty state',
     caption:
       'My Unit, Documents (with expiry status), Visitors, Broadcasts, and Events, consistent patterns across supporting modules.',

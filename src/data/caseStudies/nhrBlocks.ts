@@ -84,6 +84,7 @@ export const nhrBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'nhr-home-visual',
     src: '/images/case-studies/nhr/_presentation/home.webp',
+    className: 'cs-figure-phone',
     alt: 'NHR Home screen showing personalized greeting, dining categories Night Life and Casual Dining, and Book Your Event callout',
     caption:
       'Home hierarchy: personalized greeting → dining categories and discovery → Book Your Event callout → About Nozul context.',
@@ -126,6 +127,7 @@ export const nhrBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'nhr-restaurants-visual',
     src: '/images/case-studies/nhr/_presentation/restaurants.webp',
+    className: 'cs-figure-phone',
     alt: 'NHR Restaurants list with All, Nightlife, Casual Dining filter tabs and three restaurant cards with food photography, location and ratings',
     caption:
       'Restaurants list, category filters, venue photography, and rating context before entering a specific venue.',
@@ -178,6 +180,7 @@ export const nhrBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'nhr-events-visual',
     src: '/images/case-studies/nhr/_presentation/events.webp',
+    className: 'cs-figure-mid',
     alt: 'Events section in restaurant detail showing Upcoming Events with Valentine and Christmas occasion cards and pricing, and Book an Event form with name, guests and date fields',
     caption:
       'Events within the restaurant experience: occasion discovery (Upcoming Events) → Book an Event form with occasion-specific fields.',
@@ -202,6 +205,7 @@ export const nhrBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'nhr-bookings-visual',
     src: '/images/case-studies/nhr/_presentation/bookings.webp',
+    className: 'cs-figure-mid',
     alt: 'Bookings Upcoming tab showing active table reservation with Reschedule and Cancel actions, and Previous tab showing Done and Cancelled reservation history',
     caption:
       'Upcoming, active reservation with Reschedule and Cancel. Previous, completed and cancelled history with status tags.',

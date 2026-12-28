@@ -857,3 +857,15 @@
     font-size: 1rem;
   }
 }
+
+/* Same content width as the other case studies (1280px) */
+[data-cs="happytenant-landlord"] .htl3-section__inner {
+  max-width: calc(1280px + 2 * var(--cs-pad-x, 1.5rem));
+}
+
+/* Shared vertical rhythm, values in case-study-v2.css */
+[data-cs="happytenant-landlord"] .htl3-section { padding-block: var(--cs2-gap-section); }
+[data-cs="happytenant-landlord"] .htl3-label { margin-bottom: var(--cs2-gap-eyebrow); }
+[data-cs="happytenant-landlord"] .htl3-heading { margin-bottom: 0; }
+[data-cs="happytenant-landlord"] .htl3-heading + .htl3-body { margin-top: var(--cs2-gap-para); }
+[data-cs="happytenant-landlord"] .htl3-section figcaption { margin-top: var(--cs2-gap-caption); }

@@ -372,3 +372,100 @@
 
 /* ── Dark mode ────────────────────────────────────────────── */
 
+
+/* ── Same width as the RAK / Skrewww layout ──────────────────
+   5vw gutters around a 1280px column. Images are never upscaled. */
+
+.cs2-page {
+  --cs-narrative: 100%;
+
+  .cs2-topnav__inner,
+  .cs2-header,
+  .cs2-body,
+  .cs2-footer-nav__inner {
+    box-sizing: content-box;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 5vw;
+  }
+
+  .cs2-header__image-wrap {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .cs2-header__image {
+    height: auto;
+    max-height: 720px;
+    object-fit: scale-down;
+  }
+
+  .cs2-stream {
+    max-width: none;
+    min-width: 0;
+    padding-inline: 0;
+  }
+
+  .cs2-stream .cs-block-image img {
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+}
+
+/* ── Capped images: left edge matches the section text ───── */
+
+.cs2-stream .cs-block-image.cs-figure-phone img,
+.cs2-stream .cs-block-image.cs-figure-mid img {
+  margin-inline: 0 auto;
+}
+
+.cs2-stream .cs-block-image.cs-figure-phone img {
+  max-width: min(375px, 100%);
+}
+
+/* Module overview and multi-screen sheets */
+.cs2-stream .cs-block-image.cs-figure-mid img {
+  max-width: min(560px, 100%);
+}
+
+/* Portrait hero stays centered */
+.cs2-page[data-cs="nhr-hotels"] .cs2-header__image {
+  max-width: min(375px, 100%);
+  max-height: none;
+  margin-inline: auto;
+  background: none;
+}
+
+/* ── Vertical rhythm (one place for every value) ──────────── */
+
+.cs2-page,
+.htl3-stream {
+  --cs2-space: 1;
+  --cs2-gap-section: calc(96px * var(--cs2-space));
+  --cs2-gap-eyebrow: calc(12px * var(--cs2-space));
+  --cs2-gap-para: calc(20px * var(--cs2-space));
+  --cs2-gap-figure: calc(40px * var(--cs2-space));
+  --cs2-gap-caption: calc(12px * var(--cs2-space));
+  --cs2-gap-next: calc(64px * var(--cs2-space));
+}
+
+@media (max-width: 1279px) {
+  .cs2-page,
+  .htl3-stream { --cs2-space: 0.75; }
+}
+
+@media (max-width: 767px) {
+  .cs2-page,
+  .htl3-stream { --cs2-space: 0.6; }
+}
+
+/* :where() keeps this default weaker than the figure and heading rules below */
+.cs2-stream article > * + :where(*:not(.cs-block-spacer)) { margin-top: var(--cs2-gap-para); }
+.cs2-stream article > * + figure,
+.cs2-stream article > figure + * { margin-top: var(--cs2-gap-figure); }
+.cs2-stream article > * + header.cs-block-heading { margin-top: var(--cs2-gap-section); padding-top: 0; }
+.cs2-stream article > figure:has(figcaption) + header.cs-block-heading { margin-top: var(--cs2-gap-next); }
+.cs2-stream article > header.cs-block-heading + * { margin-top: var(--cs2-gap-para); }
+.cs2-stream article header.cs-block-heading .case-study-section__label { margin-bottom: var(--cs2-gap-eyebrow); }
+.cs2-stream figure figcaption { margin-top: var(--cs2-gap-caption); }

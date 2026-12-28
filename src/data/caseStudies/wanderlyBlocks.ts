@@ -96,6 +96,7 @@ export const wanderlyBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'w-packages-visual',
     src: '/images/case-studies/wanderly/_presentation/screen-ai-trip-plan.webp',
+    className: 'cs-figure-phone',
     alt: 'AI Chat conversation for a 4-day London trip from Spain, followed by Trip Packages section showing Budget-Friendly at €490 with EasyJet economy €120 and The Crest Inn 3-star €280, and Mid-Range at €980 with British Airways economy €200 and Thames Lodge 4-star €600, each with Customize and Buy Now actions',
     caption:
       'Chat resolves into Trip Packages, comparable tier cards with expandable flight and hotel detail per option, and Customize or Buy Now as next actions.',
@@ -106,6 +107,7 @@ export const wanderlyBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'w-packages-tiers',
     src: '/images/case-studies/wanderly/_presentation/module-10.webp',
+    className: 'cs-figure-mid',
     alt: 'AI Trip Planning editorial showing the chat conversation on the left and three package tier cards on the right: €490 Budget-Friendly with economy flights, 3-star hotels and essential activities; €980 Mid-Range with economy flights, 4-star hotels and guided tours; €1,850 Luxury with business class, 5-star hotels and VIP experiences',
     caption:
       '€490 Budget-Friendly · €980 Mid-Range · €1,850 Luxury, three tiers with clear tier descriptions let guests compare spending levels before entering detail.',
@@ -148,6 +150,7 @@ export const wanderlyBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'w-review-visual',
     src: '/images/case-studies/wanderly/_presentation/screen-buy-now-steps.webp',
+    className: 'cs-figure-phone',
     alt: 'Package Review step 1 of 5 showing €1,475 Mid-Range with full itemized breakdown: British Airways economy round trip €200, The Grand Covent Garden 5-star €1,000 for 4 nights, Activities including London Eye fast track €50, Tower of London guided tour €60, Speedboat Thames €45, Windsor Castle tour €80, free National Gallery and Covent Garden stroll, Transport 4-day Travelcard €40, with Customize button and Back and Save and Continue footer',
     caption:
       'Package Review, step 1 of 5. Full itemized breakdown with a Customize button before any payment step.',
@@ -158,6 +161,7 @@ export const wanderlyBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'w-confirmed-visual',
     src: '/images/case-studies/wanderly/_presentation/screen-booking.webp',
+    className: 'cs-figure-phone',
     alt: 'Booking Confirmation screen showing Your trip is booked successfully with complete itinerary: British Airways round trip check-in 01 Dec, The Grand Covent Garden 5-star hotel, London Eye fast track, Tower of London guided tour, Windsor Castle tour, free activities, 4-day Travelcard, with Go to My Trips button',
     caption:
       'Booking Confirmed, complete trip summary: flights, hotel, activities, and transport on one confirmation screen.',
@@ -210,6 +214,7 @@ export const wanderlyBlocks: CaseStudyBlock[] = [
     type: 'image',
     id: 'w-plus-visual',
     src: '/images/case-studies/wanderly/_presentation/screen-wanderly-plus.webp',
+    className: 'cs-figure-phone',
     alt: 'Membership modal showing Wanderly Plus at $50 per month and Wanderly Elite at $80 per month on yearly payment, with five benefit rows: Personalised Itineraries AI-generated tailored to preferences, Exclusive Deals discounted flights hotels activities, Priority Support 24/7 chat, Trip Insights real-time flight and weather notifications, Unlimited Saved Trips, and Subscribe Now button',
     caption:
       'Membership: Wanderly Plus and Elite tiers ($50 / $80 monthly, yearly payment) with recurring value beyond individual bookings.',
