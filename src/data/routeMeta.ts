@@ -29,7 +29,7 @@ const staticRoutes: RouteMeta[] = [
     path: '/',
     title: 'Usman Zahid Farooqi - Senior Product Designer',
     description:
-      'Senior Product Designer with 7+ years crafting clear, scalable products. Specialising in SaaS, FinTech, PropTech, design systems, and bilingual Arabic/English (RTL) interface design.',
+      'Senior Product Designer with 7+ years crafting clear, scalable products. Specialising in SaaS, PropTech, AI products, design systems, and bilingual Arabic/English (RTL) interface design.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     ogImageDimensions: DEFAULT_OG_IMAGE_DIMENSIONS,
@@ -38,7 +38,7 @@ const staticRoutes: RouteMeta[] = [
     path: '/about',
     title: 'About | Usman Zahid Farooqi | Senior Product Designer',
     description:
-      'Senior Product Designer with 7+ years of experience in SaaS, AI products, PropTech, FinTech, and complex digital experiences. Based in Lahore, Pakistan.',
+      'Senior Product Designer with 7+ years of experience in SaaS, AI products, PropTech, and complex digital experiences. Based in Lahore, Pakistan.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     ogImageDimensions: DEFAULT_OG_IMAGE_DIMENSIONS,

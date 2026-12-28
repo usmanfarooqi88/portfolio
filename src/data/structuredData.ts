@@ -6,7 +6,7 @@ export const homepageStructuredData = [
     url: 'https://www.usmanfarooqi.com/',
     jobTitle: 'Senior Product Designer',
     description:
-      'Senior Product Designer with 7+ years specialising in SaaS, FinTech, PropTech, design systems, and bilingual Arabic/English (RTL) interface design.',
+      'Senior Product Designer with 7+ years specialising in SaaS, PropTech, AI products, design systems, and bilingual Arabic/English (RTL) interface design.',
     email: 'usmanfarooqi@live.com',
     address: {
       '@type': 'PostalAddress',

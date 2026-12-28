@@ -20,7 +20,7 @@ const tools = [
 ]
 
 const industries = [
-  'SaaS Platforms', 'PropTech', 'EdTech', 'HealthTech', 'FinTech',
+  'SaaS Platforms', 'PropTech', 'EdTech', 'HealthTech',
   'AI-Powered Apps', 'Enterprise Dashboards', 'Restaurant Technology',
 ]
 
@@ -78,7 +78,7 @@ export function AboutPage() {
             </p>
             <p className="text-[17px] text-[var(--muted-text)] leading-[1.75] mb-5 max-w-[620px]">
               7+ years working across SaaS platforms, restaurant technology, PropTech,
-              FinTech, enterprise dashboards, and AI-powered applications, from early concepts
+              enterprise dashboards, and AI-powered applications, from early concepts
               to production-ready specs.
             </p>
             <p className="text-[17px] text-[var(--muted-text)] leading-[1.75] max-w-[620px]">

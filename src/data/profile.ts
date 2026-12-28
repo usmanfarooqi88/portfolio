@@ -13,7 +13,7 @@ export const profile = {
   seo: {
     title: 'Usman Zahid Farooqi | Senior Product Designer',
     description:
-      'Senior Product Designer with 7+ years of experience designing SaaS products, enterprise platforms, PropTech, FinTech, and design systems. Bilingual English/Arabic interfaces. Based in Lahore, Pakistan.',
+      'Senior Product Designer with 7+ years of experience designing SaaS products, enterprise platforms, PropTech, AI products, and design systems. Bilingual English/Arabic interfaces. Based in Lahore, Pakistan.',
   },
 
   /**
