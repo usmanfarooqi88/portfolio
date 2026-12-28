@@ -6,6 +6,7 @@ import { getProjectCtaLabel, getProjectLinkType } from '../../data/projects'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import { useProjectThumbnail } from '../../hooks/useProjectThumbnail'
 import '../../styles/ProjectCard.css'
+import { AwardPills } from './AwardPills'
 
 interface ProjectCardProps {
   project: Project
@@ -286,6 +287,8 @@ export function ProjectCard({
             {title}
           </h3>
 
+          <AwardPills awards={project.awards} />
+
           {project.productStatement && (
             <p className="mt-2 flex-1 text-[13px] leading-relaxed text-[var(--muted-text)] line-clamp-2">
               {project.productStatement}
@@ -360,6 +363,7 @@ export function ProjectCard({
             {project.category}
           </p>
           <h3 className="mt-1 text-[13px] font-bold leading-snug text-[var(--dark-navy)]">{title}</h3>
+          <AwardPills awards={project.awards} />
           <CardCta
             project={project}
             onOpenPrototype={onOpenPrototype}
@@ -468,6 +472,7 @@ export function ProjectCard({
         <h3 className="project-title mt-2 text-xl font-bold text-dark-navy transition-colors">
           {title}
         </h3>
+        <AwardPills awards={project.awards} />
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-text">{project.description}</p>
         <CardCta project={project} onOpenPrototype={onOpenPrototype} className="min-h-[44px]" />
       </div>

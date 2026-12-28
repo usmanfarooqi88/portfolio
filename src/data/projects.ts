@@ -1,3 +1,5 @@
+import { awards, type Award } from './awards'
+
 export interface Project {
   id: string
   /** Internal / legacy title */
@@ -28,6 +30,8 @@ export interface Project {
   image: string
   /** Set when the thumbnail ratio differs from the 808:632 card. */
   imageFit?: 'cover'
+  /** Derived from awards.ts by project id. */
+  awards?: Award[]
   /** Optional looping WebM thumbnail for project cards (muted, autoplay). Poster/fallback remains `image`. */
   video?: string
   /** @deprecated Prefer FEATURED_PRODUCT_IDS. Kept for filter compatibility. */
@@ -420,6 +424,11 @@ export const projects: Project[] = [
     featured: true,
   },
 ]
+
+for (const project of projects) {
+  const won = awards.filter((a) => a.projectId === project.id)
+  if (won.length > 0) project.awards = won
+}
 
 export type ProjectLinkType = 'case-study' | 'figma' | 'external' | 'none'
 

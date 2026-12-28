@@ -260,3 +260,19 @@ video.project-image--video {
 .project-image--cover {
   object-fit: cover;
 }
+
+.award-pill {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid var(--soft-border);
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--accent-text);
+}
+
+.award-pill:hover {
+  border-color: var(--accent-text);
+}
