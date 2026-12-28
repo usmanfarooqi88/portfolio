@@ -192,7 +192,7 @@ export const projects: Project[] = [
   },
   {
     id: 'riyad-2021',
-    liveUrl: 'https://riyadbank.com/web/riyad-bank-annual-report/year-in-review',
+    liveUrl: 'https://lab.lava-brands.com/2021/riyad2021/',
     title: 'Riyad Bank Annual Report 2021',
     category: 'Banking',
     tags: ['Editorial'],
@@ -206,7 +206,7 @@ export const projects: Project[] = [
   },
   {
     id: 'riyad-2022',
-    liveUrl: 'https://www.riyadbank.com/web/2022-riyad/overview',
+    liveUrl: 'https://lab.lava-brands.com/2022/riyad/',
     title: 'Riyad Bank Annual Report 2022',
     category: 'Banking',
     tags: ['Editorial'],
@@ -221,6 +221,7 @@ export const projects: Project[] = [
   },
   {
     id: 'mobily-2023',
+    liveUrl: 'https://lab.lava-brands.com/2023/mobily/',
     title: 'Mobily Annual Report 2023',
     category: 'Telecom',
     tags: ['Editorial'],
@@ -235,6 +236,7 @@ export const projects: Project[] = [
   },
   {
     id: 'mobily-2024',
+    liveUrl: 'https://lab.lava-brands.com/2024/mobily/',
     title: 'Mobily Annual Report 2024',
     category: 'Telecom',
     tags: ['Editorial'],
@@ -249,6 +251,7 @@ export const projects: Project[] = [
   },
   {
     id: 'almarai-2021',
+    liveUrl: 'https://lab.lava-brands.com/2021/almarai2021/',
     title: 'Almarai Annual Report 2021',
     category: 'Food',
     tags: ['Editorial'],
@@ -263,6 +266,7 @@ export const projects: Project[] = [
   },
   {
     id: 'almarai-2023',
+    liveUrl: 'https://lab.lava-brands.com/2023/almarai/',
     title: 'Almarai Annual Report 2023',
     category: 'Food',
     tags: ['Editorial'],
@@ -277,6 +281,7 @@ export const projects: Project[] = [
   },
   {
     id: 'almarai-2024',
+    liveUrl: 'https://lab.lava-brands.com/2024/almarai/',
     title: 'Almarai Annual Report 2024',
     category: 'Food',
     tags: ['Editorial'],
@@ -291,7 +296,7 @@ export const projects: Project[] = [
   },
   {
     id: 'stc-2023',
-    liveUrl: 'https://www.stc.com.sa/content/dam/stc/stc-annual-report-2023',
+    liveUrl: 'https://lab.lava-brands.com/2023/stc/',
     title: 'STC Annual Report 2023',
     category: 'Telecom',
     tags: ['Editorial'],
@@ -306,6 +311,7 @@ export const projects: Project[] = [
   },
   {
     id: 'stc-2024',
+    liveUrl: 'https://lab.lava-brands.com/2024/stc/',
     title: 'STC Annual Report 2024',
     category: 'Telecom',
     tags: ['Editorial'],
@@ -320,6 +326,7 @@ export const projects: Project[] = [
   },
   {
     id: 'savola-2024',
+    liveUrl: 'https://lab.lava-brands.com/2024/savola/',
     title: 'Savola Annual Report 2024',
     category: 'Food',
     tags: ['Editorial'],
@@ -334,6 +341,7 @@ export const projects: Project[] = [
   },
   {
     id: 'etisalat-2023',
+    liveUrl: 'https://lab.lava-brands.com/2023/eand/',
     title: 'Etisalat Annual Report 2023',
     category: 'Telecom',
     tags: ['Editorial'],
@@ -348,7 +356,7 @@ export const projects: Project[] = [
   },
   {
     id: 'sabb-2024',
-    liveUrl: 'https://www.sab.com/microsite/annualreport2024/',
+    liveUrl: 'https://lab.lava-brands.com/2024/sab/',
     title: 'SABB Annual Report 2024',
     category: 'Banking',
     tags: ['Editorial'],
